@@ -6,11 +6,10 @@ Use the latest Node LTS and npm. A clean checkout needs no personal records.
 ## Commands
 
 - Install with `npm ci` and start with `npm run dev`.
-- Check types and content with `npm run check`.
-- Run `npx playwright install chromium --only-shell` once and after browser upgrades.
-- Run `npm run verify` for the checks, production build and tests.
-- For a focused test, build with `npm run build` first, then run
-  `npx playwright test tests/portfolio.spec.ts -g "visible models"`.
+- Choose the smallest [check](README.md#verify-a-change) covering the edit. For example,
+  `npm test -- -g drone` builds and tests drone playback in one step.
+- For a small isolated edit, run the focused check locally and let CI run the full suite
+  before publication. Run `npm run verify` locally for shared code, dependencies or workflow changes.
 - Serve the production output with `npm run preview`.
 
 ## Working agreements
@@ -33,4 +32,4 @@ Use the latest Node LTS and npm. A clean checkout needs no personal records.
 - Keep employer details within Ryan's approved public scope. Never infer restricted technical details.
 - Preserve published slugs, including historical spelling, and check subpath links and the PDF download.
 - Check keyboard focus, touch scrolling, reduced motion, pause controls and static fallbacks on mobile and desktop.
-- Run `npm audit` and `npm run verify` before release. Only main may deploy.
+- Only main may deploy.

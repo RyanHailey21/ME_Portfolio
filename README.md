@@ -11,14 +11,18 @@ shows how to connect MDX, project photos, video and assembly models.
 
 ## Verify a change
 
-    npx playwright install chromium --only-shell
-    npm audit
-    npm run verify
-    npm run preview
+Install Chromium once and after Playwright upgrades with `npx playwright install chromium --only-shell`.
 
-Install the browser once and after Playwright upgrades. Verification checks Astro, builds the site,
-checks for private files and runs Chromium against production output. Pull requests validate changes.
-Only main can publish through the Pages workflow.
+| Scope | Command |
+| --- | --- |
+| Types and content | `npm run check` |
+| One behavior, such as drone playback | `npm test -- -g drone` |
+| All release checks | `npm run verify` |
+
+Replace `drone` with any test title fragment. Both test commands build once and start their
+own preview server. Full verification audits dependencies, checks Astro and runs the privacy,
+résumé and browser tests. High or critical vulnerabilities block release.
+CI runs full verification for pull requests and pushes to main. Only main publishes the tested build.
 
 ## Repository guide
 

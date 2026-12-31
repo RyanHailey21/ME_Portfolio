@@ -45,7 +45,7 @@ Astro uses SVGO for SVG optimization. The current SVGO release asks for older ma
 
 The ranges cross the major versions tested by SVGO upstream. The local comparison used the [SVGO release fixtures](https://github.com/svg/svgo/tree/v4.1.0/test/plugins). All 375 fixtures passed their configured plugin checks before and after the change. A second comparison using the default preset produced 373 identical outputs and the same two pre-existing errors on both installations. The site has no standalone SVG imports, so `tests/svg-optimizer.spec.ts` also exercises Astro's optimizer with a child selector.
 
-When SVGO updates its dependencies, remove the `svgo` override block in a trial checkout, refresh the lockfile, and repeat `npm ci`, `npm ls --all`, `npm audit`, `npm run verify`. Keep the removal if the dependency tree is clean and the checks pass.
+When SVGO updates its dependencies, remove the `svgo` override block in a trial checkout, refresh the lockfile, and repeat `npm ci`, `npm ls --all` and `npm run verify`. Keep the removal if the dependency tree is clean and the checks pass.
 
 ## Update policy
 

@@ -21,8 +21,7 @@ jobs:
         with:
           node-version: 'lts/*'
           cache: npm
-      - run: npm ci
-      - run: npm audit --audit-level=high
+      - run: npm ci --no-audit
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run verify
       - uses: actions/upload-pages-artifact@v5

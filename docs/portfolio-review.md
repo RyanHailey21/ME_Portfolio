@@ -2,7 +2,8 @@
 
 ## Review a build
 
-Run `npm ci`, then `npm run dev`. Open the server's `/ME_Portfolio/` and `/ME_Portfolio/projects/j65-graphite/` routes. Install Chromium with `npx playwright install chromium --only-shell`, then run `npm audit` and `npm run verify` before release. Pull requests validate the site. Only main can publish.
+Follow the [setup and verification guide](../README.md#verify-a-change). For visual review, open
+`/ME_Portfolio/` and the affected project page.
 
 ## Editorial notes
 
@@ -47,6 +48,8 @@ once per eight-second clip. Each powered propeller and motor bell rotates about 
 turn together, with adjacent corners turning in reverse. Six propeller revolutions per rotor revolution
 make the two motions easy to distinguish. Playback rates and powered propeller directions are illustrative.
 The camera turntable and the rotor control operate independently.
+For direction changes, edit only the named rotation track in the existing GLB. Check the upper
+rotor from above with the camera still. Re-export from Onshape only when the geometry changes.
 Keep the full source export outside Git. Regenerate the fallback from the same view and verify both
 pages with and without WebGL. See the flight video for physical motion.
 
