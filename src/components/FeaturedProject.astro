@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { projects } from '../lib/profile';
+import ModelCover from './ModelCover.astro';
+import Icon from './Icon.astro';
 import Status from './Status.astro';
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -16,7 +18,9 @@ const preview = feature.image ?? data.image;
 ---
 
 <article class:list={{ lead }}>
-  <a href={projects + id + '/'}>
+  {data.coverModel ? (
+    <ModelCover data={data} />
+  ) : (
     <div class="picture">
       <Image
         src={preview}
@@ -27,24 +31,41 @@ const preview = feature.image ?? data.image;
         quality={88}
       />
     </div>
-    <div class="info">
-      <h3>{data.title}</h3>
-      <p>{feature.outcome}</p>
-      <Status status={data.status} />
-    </div>
-  </a>
+  )}
+  <div class="info">
+    <h3>
+      <a href={projects + id + '/'} class:list={{ stretched: !data.coverModel }}>
+        {data.title} <Icon name="right" size={22} />
+      </a>
+    </h3>
+    <p>{feature.outcome}</p>
+    <Status status={data.status} />
+  </div>
 </article>
 <style>
-  .lead {
-    grid-column: 1 / -1;
-  }
   a {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  svg {
+    color: var(--gold);
+    flex: none;
+  }
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  article {
+    position: relative;
     display: grid;
     gap: 26px;
     align-content: start;
     padding-bottom: 42px;
   }
-  .lead a {
+  .lead {
+    grid-column: 1 / -1;
     grid-template-columns: 1.12fr 1fr;
     align-items: center;
     gap: 7%;
@@ -79,7 +100,7 @@ const preview = feature.image ?? data.image;
     color: var(--gold);
   }
   @media (max-width: 799px) {
-    .lead a {
+    .lead {
       grid-template-columns: 1fr;
       gap: 24px;
     }

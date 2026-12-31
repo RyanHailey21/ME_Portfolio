@@ -6,8 +6,8 @@ const drive = '[data-model="cycle"]';
 
 test('visible models rotate independently until handled', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('cad-part[data-ready]')).toHaveCount(2);
-  const models = page.locator('model-viewer');
+  await expect(page.locator('model-pairs cad-part[data-ready]')).toHaveCount(2);
+  const models = page.locator('model-pairs model-viewer');
   const yaw = (i: number) =>
     models.nth(i).evaluate((el: ModelViewerElement) => el.turntableRotation);
   await expect.poll(() => yaw(0)).toBeGreaterThan(0);
@@ -18,7 +18,7 @@ test('visible models rotate independently until handled', async ({ page }) => {
   await expect.poll(() => yaw(1)).toBeGreaterThan(other + 0.03);
   expect(await yaw(0)).toBe(stopped);
   await page.getByRole('button', { name: 'Next pair of models' }).click();
-  await expect(page.locator('cad-part[data-ready]:visible')).toHaveCount(2);
+  await expect(page.locator('model-pairs cad-part[data-ready]:visible')).toHaveCount(2);
 });
 
 test('drive runs independently and can be paused and resumed', async ({ page }) => {
@@ -61,10 +61,27 @@ test('archive topics come from the project records', async ({ page }) => {
   await expect(page.getByRole('link', { name: /J65 Graphite/ })).toBeVisible();
 });
 
-test('the drive keeps a static image without scripts', async ({ browser, baseURL }) => {
+test('CAD has a static image without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto(study);
   await expect(page.locator(drive + ' img')).toBeVisible();
   await expect(page.locator(drive + ' button:visible')).toHaveCount(0);
+  await page.goto('projects/autonomouse-autorotation-drone-3dpac/');
+  await expect(page.locator('.model-cover img')).toBeVisible();
+  await expect(page.locator('.model-cover button:visible')).toHaveCount(0);
   await page.close();
+});
+
+test('the drone loads on scroll and can be inspected on its project page', async ({ page }) => {
+  await page.goto('./');
+  const model = page.locator('.model-cover model-viewer');
+  await page.locator('.model-cover').scrollIntoViewIfNeeded();
+  await expect(model).toHaveJSProperty('loaded', true);
+  await expect(model).toBeInViewport();
+  await page.getByRole('link', { name: 'Autorotation Recovery Drone', exact: true }).click();
+  await expect(page).toHaveURL(/autonomouse-autorotation-drone-3dpac\/$/);
+  await expect(model).toHaveJSProperty('loaded', true);
+  await expect(model).toHaveJSProperty('autoRotate', true);
+  await model.click();
+  await expect(model).toHaveJSProperty('autoRotate', false);
 });

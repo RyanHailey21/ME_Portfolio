@@ -116,8 +116,7 @@ button:hover {
   object-fit: cover;
   transition: scale 0.35s;
 }
-a:hover .picture img,
-.project:hover .picture:not(.blueprint) img {
+article:hover > .picture:not(.blueprint) img {
   scale: 1.035;
 }
 .prose-invert {

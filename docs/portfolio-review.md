@@ -28,6 +28,20 @@ The three bench videos in `public/videos/j65/` are silent H.264 excerpts. Each h
 
 The six PNGs under `src/assets/images/projects/j65/` are native CAD illustrations embedded in the [ARC-07 v2 offline guide](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2). The cover supplies `arm`. Steps 7, 9, 15, 16 and 41 supply `rollers`, `disc`, `cover`, `shoulder` and `gripper`. The gold parts identify additions in each step. Keep the original transparent margins when replacing these plates or set `poster.width` and `poster.top` in each figure as percentages of its frame.
 
+## Drone assembly
+
+The drone project and its homepage preview share a `coverModel` entry and a static image.
+The source is `Exp. Frame V4 450 mah variant` under Test Frames in Auto Rotor Proj.
+Verify all four motor positions, the blue propellers and three orange blades before replacing the mesh.
+The other three-motor design and the incomplete frame studies represent different configurations.
+
+Export only the display mesh from Onshape. Preserve the relative positions, align the model with
+the viewer's vertical axis, strip embedded CAD metadata and pack the GLB with Meshopt.
+The published preview uses gltfpack with `-cc -vp 16 -si 0.01 -se 0.001 -sp` on the fine export.
+Keep the full source export outside Git. Regenerate the fallback from the same view and verify both
+pages with and without WebGL. The turntable shows the shape of the assembly. See the flight video
+for physical motion.
+
 ## Design and maintenance
 
 Edit the shared palette, typography, spacing, media radius, page widths and Tailwind aliases in `src/styles/global.css`. The archive and homepage use the shared `.picture` preview. Project articles use `src/styles/article.css`. Layouts with assembly models use `src/styles/case-study.css`. Keep project-specific images, framing and evidence in MDX and avoid per-image inline styles.

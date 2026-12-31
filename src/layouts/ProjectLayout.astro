@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import Layout from './Layout.astro';
+import ModelCover from '../components/ModelCover.astro';
 import Icon from '../components/Icon.astro';
 import { home, person, projects } from '../lib/profile';
 import '../styles/article.css';
@@ -32,15 +33,19 @@ const sections = headings.filter(({ depth }) => depth === 2);
             </a>
           )}
         </div>
-        <Image
-          src={image}
-          alt={imageAlt ?? title}
-          widths={[360, 540, 720, 1080, 1440]}
-          sizes="(min-width: 1550px) 680px, (min-width: 840px) 44vw, 88vw"
-          loading="eager"
-          fetchpriority="high"
-          quality={88}
-        />
+        {frontmatter.coverModel ? (
+          <ModelCover data={frontmatter} eager />
+        ) : (
+          <Image
+            src={image}
+            alt={imageAlt ?? title}
+            widths={[360, 540, 720, 1080, 1440]}
+            sizes="(min-width: 1550px) 680px, (min-width: 840px) 44vw, 88vw"
+            loading="eager"
+            fetchpriority="high"
+            quality={88}
+          />
+        )}
       </header>
       <div class="project-notes">
         <aside>

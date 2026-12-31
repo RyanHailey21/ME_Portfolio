@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import InlineModel from './InlineModel.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: CollectionEntry<'projects'>['data'];
+  eager?: boolean;
+}
+
+const { data, eager = false } = Astro.props;
+const { model, camera } = data.coverModel!;
+---
+
+<div class="model-cover blueprint">
+  <InlineModel model={model} title={data.title} camera={camera}>
+    <Image
+      src={data.image}
+      alt={data.imageAlt ?? data.title}
+      widths={[480, 800, 1050, 1400]}
+      sizes="(min-width: 1440px) 680px, (min-width: 800px) 45vw, 90vw"
+      loading={eager ? 'eager' : 'lazy'}
+      quality={88}
+    />
+  </InlineModel>
+  <span aria-hidden="true"><Icon name="cube" size={16} /> Drag to rotate</span>
+</div>
+
+<style>
+  .model-cover {
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 1.8;
+    width: 100%;
+  }
+  .model-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  span {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    display: none;
+    gap: 7px;
+    align-items: center;
+    color: var(--muted);
+    background: color-mix(in srgb, var(--panel) 85%, transparent);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  .model-cover:has(:global(cad-part[data-ready]:not([data-moved]))) span {
+    display: flex;
+  }
+  @media (max-width: 599px) {
+    .model-cover {
+      aspect-ratio: 1.2;
+    }
+    span {
+      font-size: 12px;
+    }
+  }
+</style>
