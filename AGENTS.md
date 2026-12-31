@@ -14,10 +14,9 @@ Use the latest Node LTS and npm. A clean checkout needs no personal records.
 
 ## Working agreements
 
-- Start changes on a dedicated branch from current `main`. Open a review PR against `main`
-  and wait for owner approval before merging. Do not push changes directly to `main`.
-- For issue work, check the acceptance criteria, link the PR, and update the issue checklist
-  as milestones land. Include desktop and mobile screenshots for visual changes.
+- Commit routine changes directly to an up-to-date `main`. Use a branch and PR when Ryan
+  requests review, the issue requires it, or a change needs separate review before publication.
+- For issue work, check the acceptance criteria and update progress with the relevant commit or PR.
 - Prefer native HTML and maintained primitives. Keep custom code for distinctive layout and CAD interactions.
 - Use `src/lib/profile.ts` for public links and base paths. Keep the site usable without WebGL.
 - Use current compatible package ranges and commit the tested npm lockfile. Plan breaking changes separately.
