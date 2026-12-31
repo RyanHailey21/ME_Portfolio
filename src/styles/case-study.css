@@ -31,6 +31,7 @@
 }
 .case-body .blueprint cad-part {
   bottom: 42px;
+  --playback-inset: -32px;
 }
 .case-body .blueprint cad-part img {
   position: absolute;

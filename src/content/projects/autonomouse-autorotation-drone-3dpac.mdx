@@ -5,6 +5,7 @@ image: '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/onshap
 imageAlt: &cadAlt Three orange autorotation blades above a four-arm frame with blue propellers
 coverModel:
   model: 3dpac/drone
+  animation: rotors
   camera:
     angles: [0, 66]
     wideDistance: 65
@@ -42,6 +43,8 @@ import TeamFullGroup from '../../assets/images/projects/autonomouse-autorotation
 import { home } from '../../lib/profile';
 
 ## Overview
+
+The CAD animation slows the four powered propellers and the free-spinning rotor so you can inspect them together. The flight video shows the actual climb and descent.
 
 This capstone project built a quadcopter for UT Arlington's 3D-Printed Aircraft Competition, rotary wing category: the rules allow only 8 seconds of powered flight and a 60 ft maximum altitude, and the winner is whoever stays airborne longest after that. Our approach was to sprint the vehicle to altitude, cut power, and let a purpose-designed autorotation rotor on top of the airframe spin up and carry the whole aircraft down slowly, like a maple seed. The body and rotor mounting hardware are PLA; the rotor blades themselves are ASA aero, printed as airfoils. We won first place in the rotary wing category.
 

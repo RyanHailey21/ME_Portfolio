@@ -37,10 +37,18 @@ The other three-motor design and the incomplete frame studies represent differen
 
 Export only the display mesh from Onshape. Preserve the relative positions, align the model with
 the viewer's vertical axis, strip embedded CAD metadata and pack the GLB with Meshopt.
-The published preview uses gltfpack with `-cc -vp 16 -si 0.01 -se 0.001 -sp` on the fine export.
+Before simplification, collect the boundary segments of each CAD face and remove duplicates.
+Keep the boundary curves separate from the shaded surface mesh. Use gltfpack with
+`-cc -vp 16 -si 0.01 -se 0.001 -sp -af 0 -ar 16` on the animated fine export, then attach the
+simplified outlines as glTF line segments under the same pivot as the matching surfaces.
+
+The eight-second glTF clip turns the hub, spars, cap and three upper blades together about the
+central shaft. Each powered propeller and motor bell rotates about its own shaft. Opposite corners
+turn together, with adjacent corners turning in reverse. Six propeller revolutions per rotor revolution
+make the two motions easy to distinguish. Playback rates and directions are illustrative.
+The camera turntable and the rotor control operate independently.
 Keep the full source export outside Git. Regenerate the fallback from the same view and verify both
-pages with and without WebGL. The turntable shows the shape of the assembly. See the flight video
-for physical motion.
+pages with and without WebGL. See the flight video for physical motion.
 
 ## Design and maintenance
 

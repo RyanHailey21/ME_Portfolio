@@ -19,7 +19,13 @@ const projectCollection = defineCollection({
         title: z.string(),
         description: z.string(),
         image: image(),
-        coverModel: z.object({ model: modelKey, camera: camera.optional() }).optional(),
+        coverModel: z
+          .object({
+            model: modelKey,
+            camera: camera.optional(),
+            animation: z.string().min(1).optional(),
+          })
+          .optional(),
         imageAlt: z.string().min(1).optional(),
         tags: z.array(z.string()),
         technologies: z.array(z.string()),

@@ -10,11 +10,11 @@ interface Props {
 }
 
 const { data, eager = false } = Astro.props;
-const { model, camera } = data.coverModel!;
+const { model, camera, animation } = data.coverModel!;
 ---
 
 <div class="model-cover blueprint">
-  <InlineModel model={model} title={data.title} camera={camera}>
+  <InlineModel model={model} title={data.title} camera={camera} animation={animation}>
     <Image
       src={data.image}
       alt={data.imageAlt ?? data.title}
@@ -44,7 +44,8 @@ const { model, camera } = data.coverModel!;
   span {
     position: absolute;
     bottom: 12px;
-    left: 14px;
+    right: 14px;
+    min-height: 36px;
     display: none;
     gap: 7px;
     align-items: center;

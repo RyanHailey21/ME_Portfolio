@@ -118,7 +118,7 @@ if (model && !url) throw Error('Missing 3D asset for ' + title);
         model.autoRotateDelay = 0;
         model.autoRotate = !this.motion.matches;
         this.updateSpin(model.autoRotate);
-        // Turntable and internal drive are independent. Leave the user's camera where they put it.
+        // Camera rotation and the mechanism can play independently.
         const takeControl = () => {
           if (model.autoRotate) {
             model.autoRotate = false;
@@ -246,7 +246,7 @@ if (model && !url) throw Error('Missing 3D asset for ' + title);
   .cycle:not([hidden]) {
     position: absolute;
     left: 12px;
-    bottom: -32px;
+    bottom: var(--playback-inset, 12px);
     display: flex;
     align-items: center;
     gap: 6px;
