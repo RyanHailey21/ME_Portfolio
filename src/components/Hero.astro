@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import portrait from '../assets/images/Profile Photo.webp';
 import type { CollectionEntry } from 'astro:content';
 import { person, projects } from '../lib/profile';
 import Icon from './Icon.astro';
@@ -30,6 +31,9 @@ if (detail && views.length > 1) views.push(views.shift()!);
 <section class="opening">
   <model-pairs class="wrap stage">
     <div class="type">
+      {!detail && (
+        <Image class="portrait" src={portrait} width={440} alt="" loading="eager" />
+      )}
       {detail && (
         <p class="subhead">
           {data.caseStudy?.subtitle} · {data.status}
@@ -127,6 +131,19 @@ if (detail && views.length > 1) views.push(views.shift()!);
   }
   .type {
     z-index: 1;
+  }
+  .portrait {
+    width: clamp(128px, 11vw, 168px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 60%;
+    border-radius: 50%;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 800px) {
+    .stage:has(.portrait) {
+      padding-block: 40px 56px;
+    }
   }
   h1 {
     font-size: clamp(68px, 8.7vw, 146px);
@@ -233,6 +250,14 @@ if (detail && views.length > 1) views.push(views.shift()!);
     }
   }
   @media (max-width: 799px) {
+    .portrait {
+      position: absolute;
+      left: calc(50% + 22vw);
+      top: max(-24vw, -143px);
+      translate: -50% -50%;
+      width: min(31vw, 164px);
+      margin: 0;
+    }
     .stage {
       min-height: 0;
       padding: min(49vw, 290px) 0 min(55vw, 320px);
