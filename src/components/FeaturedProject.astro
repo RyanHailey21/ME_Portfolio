@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { projects } from '../lib/profile';
+import Status from './Status.astro';
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  lead: boolean;
+}
+const {
+  entry: { id, data },
+  lead,
+} = Astro.props;
+const feature = data.featured!;
+const preview = feature.image ?? data.image;
+---
+
+<article class:list={{ lead }}>
+  <a href={projects + id + '/'}>
+    <div class="picture">
+      <Image
+        src={preview}
+        alt={feature.alt}
+        widths={[480, 800, 1050, 1400]}
+        class:list={{ portrait: preview.height > preview.width }}
+        sizes="(min-width: 1440px) 680px, (min-width: 800px) 45vw, 90vw"
+        quality={88}
+      />
+    </div>
+    <div class="info">
+      <h3>{data.title}</h3>
+      <p>{feature.outcome}</p>
+      <Status status={data.status} />
+    </div>
+  </a>
+</article>
+<style>
+  .lead {
+    grid-column: 1 / -1;
+  }
+  a {
+    display: grid;
+    gap: 26px;
+    align-content: start;
+    padding-bottom: 42px;
+  }
+  .lead a {
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 7%;
+  }
+  .picture {
+    aspect-ratio: 1.8;
+  }
+  img {
+    object-position: center 65%;
+  }
+  .lead .picture {
+    aspect-ratio: 1.45;
+  }
+  .portrait {
+    object-position: center 31%;
+  }
+  h3 {
+    font-size: clamp(26px, 2.6vw, 44px);
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.12;
+  }
+  p {
+    margin: 16px 0;
+    color: var(--muted);
+    font-size: clamp(17px, 1.4vw, 22px);
+    max-width: 38ch;
+  }
+  .info :global(.status) {
+    font: inherit;
+    font-size: 15px;
+    color: var(--gold);
+  }
+  @media (max-width: 799px) {
+    .lead a {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    p {
+      margin: 10px 0 8px;
+    }
+  }
+</style>

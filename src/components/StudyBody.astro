@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import AssemblyViewer from './AssemblyViewer.astro';
+import '../styles/case-study.css';
+interface Props {
+  data: CollectionEntry<'projects'>['data'];
+}
+const { data } = Astro.props;
+const figures = data.figures?.toSorted((a, b) => a.step - b.step);
+const guide = data.evidence?.find((item) => item.guide);
+---
+
+<div class="case-body">
+  <slot />
+</div>
+{figures && (
+  <section class="guide-section">
+    <div>
+      <span class="label rule">Assembly sequence</span>
+      <h2 class="heading">Inside the build guide</h2>
+      <p class="copy">
+        Explore selected steps from the illustrated guide. Gold highlights the parts added at each step.
+      </p>
+      {guide && (
+        <a class="action" href={guide.url}>
+          Full assembly guide <Icon name="external" size={16} />
+        </a>
+      )}
+    </div>
+    <AssemblyViewer figures={figures} />
+  </section>
+)}
+{data.evidence?.length && (
+  <section id="sources">
+    <h2 class="heading">Project sources</h2>
+    <div class="sources">
+      {data.evidence?.map((item) => (
+        <a href={item.url}>
+          <span>
+            {item.label} <Icon name="external" size={17} />
+          </span>
+          <p class="copy">{item.detail}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

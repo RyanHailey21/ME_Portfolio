@@ -1,1 +1,5 @@
+*.glb binary
 *.pdf binary
+*.mp4 binary
+*.MP4 binary
+*.mov binary

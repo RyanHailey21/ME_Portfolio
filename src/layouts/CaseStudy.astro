@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Layout from './Layout.astro';
+import { person } from '../lib/profile';
+import Hero from '../components/Hero.astro';
+import StudyBody from '../components/StudyBody.astro';
+interface Props {
+  frontmatter: CollectionEntry<'projects'>['data'];
+  headings: MarkdownHeading[];
+}
+const { frontmatter: data, headings } = Astro.props;
+const study = data.caseStudy!;
+---
+
+<Layout
+  title={data.title + ' | ' + person.name}
+  description={data.description}
+  image={data.image}
+>
+  <main>
+    <Hero data={data} />
+    <article class="wrap study" id="story">
+      <div class="overview">
+        <nav aria-label="Design notes">
+          {headings
+            .filter((h) => h.depth === 2)
+            .map((h) => (
+              <a href={'#' + h.slug}>{h.text}</a>
+            ))}
+          {data.evidence?.length && <a href="#sources">Project sources</a>}
+        </nav>
+        {study.photos && (
+          <figure class="bench-pair">
+            {study.photos.map((photo) => (
+              <div>
+                <Image
+                  src={photo.image}
+                  alt={photo.alt}
+                  widths={[320, 480, 720, 1050]}
+                  sizes="(min-width: 1440px) 450px, (min-width: 840px) 31vw, 56vw"
+                  quality={87}
+                  loading="eager"
+                />
+              </div>
+            ))}
+            <figcaption>{study.caption}</figcaption>
+          </figure>
+        )}
+      </div>
+      <StudyBody data={data}>
+        <slot />
+      </StudyBody>
+    </article>
+  </main>
+</Layout>
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: center;
+  }
+  nav {
+    display: grid;
+    padding: 34px 7%;
+  }
+  nav a {
+    padding: 10px 0;
+    font-size: clamp(17px, 1.45vw, 24px);
+    line-height: 1.3;
+  }
+  nav a:last-child {
+    color: var(--gold);
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 839px) {
+    .overview {
+      display: block;
+    }
+    nav {
+      padding: 0 0 24px;
+    }
+  }
+</style>

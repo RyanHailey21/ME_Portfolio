@@ -2,13 +2,13 @@
 title: 'Air Cushion Suspension System Analysis'
 description: 'Dynamic modeling and stability analysis of pneumatic air cushion suspension using state-space methods and control theory'
 image: '../../assets/images/projects/air-cushion-suspension-analysis/ResponsePlot.jpeg'
-tags: ['Code', 'Research', 'Matlab']
+imageAlt: Air cushion suspension response plot
+tags: ['Code', 'Research', 'MATLAB']
 technologies: ['MATLAB', 'Control Systems', 'State-Space Analysis', 'Laplace Transform', 'System Identification']
 sortOrder: 5
-githubUrl: 'https://github.com/username/air-cushion-suspension'
 ---
 
-import {Image} from 'astro:assets';
+import { Image } from 'astro:assets';
 import SystemDiagram from '../../assets/images/projects/air-cushion-suspension-analysis/SystemDiagram.jpeg';
 import BlockDiagram from '../../assets/images/projects/air-cushion-suspension-analysis/BlockDiagram.jpeg';
 
@@ -16,7 +16,7 @@ import BlockDiagram from '../../assets/images/projects/air-cushion-suspension-an
 
 This project develops a comprehensive mathematical model for circular air cushion suspension systems, focusing on dynamic behavior analysis and stability assessment. The study linearizes the pneumatic system around equilibrium conditions and applies modern control theory to evaluate system performance for vibration isolation applications.
 
-<Image src={SystemDiagram} alt="Air cushion suspension system with mass, compressor, and flow dynamics" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={SystemDiagram} alt="Air cushion suspension system with mass, compressor, and flow dynamics" layout="constrained" />
 
 ## Approach
 
@@ -48,7 +48,7 @@ Cp = 1.5e-6;   % Pressure capacitance
 
 ## State-Space Representation
 
-<Image src={BlockDiagram} alt="Block diagram showing feedback control structure of air cushion system" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={BlockDiagram} alt="Block diagram showing feedback control structure of air cushion system" layout="constrained" />
 
 The system was formulated with state variables representing the physical quantities:
 - x₁ = Δz (displacement perturbation)

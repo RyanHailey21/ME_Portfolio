@@ -1,157 +1,82 @@
 ---
 import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
 import Layout from './Layout.astro';
+import Icon from '../components/Icon.astro';
+import { home, person, projects } from '../lib/profile';
+import '../styles/article.css';
 
-const baseUrl = import.meta.env.BASE_URL;
-const projectUrl = `${baseUrl}/projects`;
-
-export interface Frontmatter {
-  title: string;
-  description: string;
-  image: ImageMetadata;
-  tags: string[];
-  technologies: string[];
-  githubUrl?: string;
-  videoUrl?: ImageMetadata | string;
+interface Props {
+  frontmatter: CollectionEntry<'projects'>['data'];
+  headings: MarkdownHeading[];
 }
 
-const { frontmatter } = Astro.props;
-const { title, description, image, tags, technologies, githubUrl, videoUrl } = frontmatter;
-
-function getVideoType(src: string): string {
-  if (src.endsWith('.mp4')) return 'video/mp4';
-  if (src.endsWith('.webm')) return 'video/webm';
-  if (src.endsWith('.ogg')) return 'video/ogg';
-  if (src.endsWith('.mov')) return 'video/mp4';
-  return 'video/mp4';
-}
-
+const { frontmatter, headings } = Astro.props;
+const { title, description, image, imageAlt, tags, technologies, githubUrl, videoUrl, videoLabel } = frontmatter;
+const sections = headings.filter(({ depth }) => depth === 2);
 ---
 
-<Layout title={`${title} | Ryan Hailey`}>
-  <main class="max-w-4xl mx-auto px-6 py-14">
-
-    <!-- Back link -->
-    <a href={projectUrl} class="inline-flex items-center gap-2 font-mono text-xs text-chalk-muted hover:text-chalk transition-colors duration-200 tracking-wider uppercase mb-10">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
-      </svg>
-      All Projects
-    </a>
-
-    <!-- Title block -->
-    <div class="mb-8 pb-8 border-b border-ink-line">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="block w-8 h-px bg-brass flex-shrink-0"></span>
-        <span class="font-mono text-xs text-brass tracking-[0.2em] uppercase">Project</span>
-      </div>
-      <h1 class="font-display text-4xl md:text-5xl font-light text-chalk leading-tight mb-4">
-        {title}
-      </h1>
-      <p class="text-chalk-secondary text-base leading-relaxed mb-6">{description}</p>
-
-      <!-- Tags -->
-      <div class="flex flex-wrap gap-2">
-        {tags.map((tag: string) => (
-          <span class="px-2.5 py-1 font-mono text-[11px] text-chalk-muted border border-ink-line rounded tracking-wide">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <!-- Hero image -->
-    <div class="mb-10 border border-ink-line rounded overflow-hidden">
-      <Image
-        src={image}
-        alt={title}
-        loading="eager"
-        fetchpriority="high"
-        class="w-full"
-      />
-    </div>
-
-    <!-- Video (if present) -->
-    {videoUrl && (() => {
-      let finalVideoSrc = '';
-      if (typeof videoUrl === 'object' && (videoUrl as ImageMetadata).src) {
-        finalVideoSrc = (videoUrl as ImageMetadata).src;
-      } else if (typeof videoUrl === 'string') {
-        finalVideoSrc = videoUrl.startsWith('/') ? baseUrl + videoUrl : videoUrl;
-      }
-
-      if (!finalVideoSrc) return null;
-
-      return (
-        <div class="mb-10">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="font-mono text-xs text-chalk-muted tracking-[0.15em] uppercase">Project Video</span>
-            <div class="flex-1 h-px bg-ink-line"></div>
-          </div>
-          {finalVideoSrc.startsWith('/') ? (
-            <video controls class="w-full rounded border border-ink-line aspect-video">
-              <source src={finalVideoSrc} type={getVideoType(finalVideoSrc)} />
-              Your browser does not support the video tag.
-            </video>
-          ) : (
-            <div class="relative pb-[56.25%] h-0 overflow-hidden border border-ink-line rounded">
-              <iframe
-                src={finalVideoSrc}
-                style="border: 0;"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                class="absolute top-0 left-0 w-full h-full"
-              ></iframe>
-            </div>
+<Layout description={description} image={image} title={title + ' | ' + person.name}>
+  <main class="wrap project-article">
+    <a class="action" href={projects}><Icon name="left" /> All projects</a>
+    <article>
+      <header class="project-intro">
+        <div>
+          <p class="label">{tags.join(' · ')}</p>
+          <h1 class="heading">{title}</h1>
+          <p class="copy">{description}</p>
+          {githubUrl && (
+            <a class="action" href={githubUrl}>
+              View on GitHub <Icon name="external" />
+            </a>
           )}
         </div>
-      );
-    })()}
-
-    <!-- MDX content -->
-    <div class="prose prose-invert prose-lg max-w-none mb-12
-      prose-headings:font-display prose-headings:font-light prose-headings:text-chalk
-      prose-p:text-chalk-secondary prose-p:leading-relaxed
-      prose-a:text-brass prose-a:no-underline hover:prose-a:underline
-      prose-code:text-chalk-secondary prose-code:bg-ink-card prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
-      prose-pre:bg-ink-card prose-pre:border prose-pre:border-ink-line
-      prose-strong:text-chalk
-      prose-li:text-chalk-secondary
-      prose-hr:border-ink-line">
-      <slot />
-    </div>
-
-    <!-- Technologies -->
-    <div class="pt-8 border-t border-ink-line mb-8">
-      <div class="flex items-center gap-3 mb-5">
-        <span class="font-mono text-xs text-chalk-muted tracking-[0.15em] uppercase">Technologies</span>
-        <div class="flex-1 h-px bg-ink-line"></div>
+        <Image
+          src={image}
+          alt={imageAlt ?? title}
+          widths={[360, 540, 720, 1080, 1440]}
+          sizes="(min-width: 1550px) 680px, (min-width: 840px) 44vw, 88vw"
+          loading="eager"
+          fetchpriority="high"
+          quality={88}
+        />
+      </header>
+      <div class="project-notes">
+        <aside>
+          {sections.length > 1 && (
+            <nav aria-label="Project sections">
+              <h2 class="label">On this page</h2>
+              {sections.map(({ slug, text }) => <a href={'#' + slug}>{text}</a>)}
+            </nav>
+          )}
+          <h2 class="label">Technologies</h2>
+          <p class="copy">{technologies.join(' · ')}</p>
+        </aside>
+        <div class="project-story">
+          {videoUrl && (
+            <figure>
+              {videoUrl.startsWith('/') ? (
+                <video
+                  controls
+                  preload="none"
+                  playsinline
+                  aria-label={videoLabel ?? title}
+                  poster={home + videoUrl.slice(1) + '.jpg'}
+                >
+                  <source src={home + videoUrl.slice(1)} type="video/mp4" />
+                </video>
+              ) : (
+                <iframe title={videoLabel ?? title} src={videoUrl} loading="lazy" allowfullscreen />
+              )}
+              {videoLabel && <figcaption class="copy">{videoLabel}</figcaption>}
+            </figure>
+          )}
+          <div class="prose prose-invert">
+            <slot />
+          </div>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        {technologies.map((tech: string) => (
-          <span class="px-3 py-1.5 font-mono text-xs text-chalk-secondary border border-ink-line rounded bg-ink-card">
-            {tech}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <!-- GitHub link -->
-    {githubUrl && (
-      <div class="pt-4">
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2.5 px-5 py-2.5 border border-ink-line text-sm font-medium text-chalk-secondary rounded hover:border-chalk-muted hover:text-chalk transition-colors duration-200"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
-          </svg>
-          View on GitHub
-        </a>
-      </div>
-    )}
-
+    </article>
   </main>
 </Layout>

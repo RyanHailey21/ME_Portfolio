@@ -1,56 +1,49 @@
 ---
 import Navigation from '../components/Navigation.astro';
+import { home, person } from '../lib/profile';
+import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
+  description?: string;
+  image?: ImageMetadata;
 }
-
-const { title = 'Ryan Hailey — Mechanical Engineer' } = Astro.props;
+const {
+  title = person.name + ' — Mechanical Engineering',
+  description = 'Engineering projects by Ryan Hailey in mechanical design, robotics and CAD automation.',
+  image,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Mechanical engineering portfolio — Ryan Hailey, UTA" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#121414" />
+    <link rel="icon" href={home + 'favicon.png'} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image.src, Astro.site)} />}
     <title>{title}</title>
-    <style is:global>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-      ::selection {
-        background-color: rgba(212, 168, 67, 0.18);
-        color: #E8C06A;
-      }
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image: radial-gradient(circle, rgba(255,255,255,0.022) 1px, transparent 1px);
-        background-size: 28px 28px;
-        pointer-events: none;
-        z-index: 0;
-      }
-    </style>
   </head>
-  <body class="bg-ink text-chalk font-sans min-h-screen">
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <Navigation />
-    <div class="pt-16 relative z-10">
+    <div id="main" tabindex="-1">
       <slot />
     </div>
+    <footer class="wrap end">
+      <span>{person.name}</span>
+      <a href={person.linkedin}>LinkedIn</a>
+      <a href={person.github}>GitHub</a>
+    </footer>
   </body>
 </html>

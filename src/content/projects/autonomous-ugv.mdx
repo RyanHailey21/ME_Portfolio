@@ -2,8 +2,15 @@
 title: 'Autonomous UGV Development'
 description: 'Three-phase autonomous tracked vehicle: GPS waypoint navigation, encoder-based dead reckoning, and LiDAR localization with ROS2/Nav2.'
 image: '../../assets/images/projects/autonomous-ugv/final_image1.png'
-tags: ['Code', 'Research', 'Hardware', 'C++', 'Matlab']
+imageAlt: Tracked autonomous ground vehicle
+tags: ['Code', 'Research', 'Hardware', 'C++', 'MATLAB']
 sortOrder: 1
+status: Completed
+featured:
+  order: 3
+  outcome: I integrated motor control and a ROS 2 bridge on a tracked vehicle that navigated multiple waypoints using LiDAR.
+  image: '../../assets/images/projects/autonomous-ugv/p2_image3.jpeg'
+  alt: Looking down into the tracked vehicle’s electronics bay during dead reckoning tests
 technologies: ['C++', 'MATLAB', 'Simulink', 'ROS2/Nav2', 'ArduRover', 'Pixhawk Cube Black', 'Teensy 4.1', 'Intel NUC', 'RPLIDAR A2', 'SolidWorks']
 role: 'Mechanical, Embedded, and Autonomy Integration Team Member'
 startDate: '2026-01'
@@ -15,7 +22,7 @@ ownership:
   - Localization and navigation system integration
 ---
 
-import {Image} from 'astro:assets';
+import { Image } from 'astro:assets';
 import SystemDiagram from '../../assets/images/projects/autonomous-ugv/p1_image2.png';
 import WaypointMap from '../../assets/images/projects/autonomous-ugv/p1_image1.png';
 import VehicleTop from '../../assets/images/projects/autonomous-ugv/p2_image3.jpeg';
@@ -35,7 +42,7 @@ The project required integration across every engineering discipline: mechanical
 
 The vehicle is a skid-steer tracked platform driven by two independently controlled DC motors. The computing stack evolved over the semester from a single Pixhawk autopilot to a distributed architecture: a **Teensy 4.1** for low-level embedded control and an **Intel NUC (i5)** for high-level guidance, navigation, and control.
 
-<Image src={SystemDiagram} alt="GPS phase system architecture block diagram" style="max-width: 800px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={SystemDiagram} alt="GPS phase system architecture block diagram" layout="constrained" />
 
 **Key hardware:**
 - **Pixhawk Cube Black:** autopilot for the GPS waypoint phase
@@ -49,7 +56,7 @@ The vehicle is a skid-steer tracked platform driven by two independently control
 
 The first challenge was outdoor autonomous navigation using GPS. The **Pixhawk Cube Black** ran ArduRover firmware and received a preloaded sequence of GPS coordinates from ArduPilot Mission Planner over a 2.4 GHz RC link. It computed heading error and sent PPM signals to the Teensy, which translated them into left and right motor PWM commands.
 
-<Image src={WaypointMap} alt="Overhead satellite view showing the GPS waypoint mission route" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={WaypointMap} alt="Overhead satellite view showing the GPS waypoint mission route" layout="constrained" />
 
 The waypoint challenge was completed on 02/25/2026 and witnessed by Dr. Huff. The platform successfully demonstrated autonomous waypoint following, navigating 4 of 10 planned waypoints before a mechanical failure ended the run. Dr. Huff confirmed the navigation system was fully functional. The intensive field testing that led to this confirmation drove significant mechanical redesign work across the drivetrain.
 
@@ -57,13 +64,13 @@ The waypoint challenge was completed on 02/25/2026 and witnessed by Dr. Huff. Th
 
 With GPS unavailable indoors, the platform transitioned to encoder-based dead reckoning. Quadrature encoders on each motor output shaft fed position and heading estimates into a differential-drive kinematic model. The Intel NUC ran a Simulink GNC block that closed the loop on position error, while the Teensy handled encoder reads and motor execution.
 
-<Image src={VehicleTop} alt="Full vehicle interior showing electronics layout during dead reckoning phase" style="max-width: 700px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={VehicleTop} alt="Full vehicle interior showing electronics layout during dead reckoning phase" layout="constrained" />
 
 ### GNC Parameters
 
 The GNC block used independent PID controllers for speed and heading. Key tuned parameters:
 
-<Image src={GNCCode} alt="GNC parameter block showing PID gains and kinematic constants" style="max-width: 700px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={GNCCode} alt="GNC parameter block showing PID gains and kinematic constants" layout="constrained" />
 
 - Speed controller: `KP1 = 5`, `KI1 = 0.1`, `KD1 = 0.01`
 - Heading controller: `KP2 = 10`, `KI2 = 0.1`, `KD2 = 1`
@@ -73,7 +80,7 @@ The GNC block used independent PID controllers for speed and heading. Key tuned 
 
 The motor trim values were determined empirically. The two motors had slightly different responses at the same PWM command, so per-motor feed-forward compensation was added to keep the vehicle tracking straight.
 
-<Image src={TrajectoryPlot} alt="Dead reckoning waypoint trajectory plot showing the vehicle path" style="max-width: 480px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={TrajectoryPlot} alt="Dead reckoning waypoint trajectory plot showing the vehicle path" layout="constrained" />
 
 Dead reckoning worked well for short missions. Longer runs revealed drift accumulation inherent to skid-steer platforms, where ground slip and motor asymmetry compound into heading error over time. This motivated the move to LiDAR-based correction in the final phase.
 
@@ -85,12 +92,12 @@ The final phase fused encoder odometry with a **Slamtec RPLIDAR A2** to correct 
 
 Two Simulink models were developed using the ROS toolbox to record and match LiDAR scans:
 
-<Image src={SaveScans} alt="Simulink SaveScans model for recording reference LiDAR scans" style="max-width: 680px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={SaveScans} alt="Simulink SaveScans model for recording reference LiDAR scans" layout="constrained" />
 
 - **SaveScans:** triggered manually to record reference scans of the environment, saving `scan_angles.mat` and `scan_ranges.mat` to the MATLAB workspace
 - **MatchScan:** compared live scans against the reference map using scan-line matching; an initial pose from odometry seeded the matcher, and an Extended Kalman Filter fused the corrected pose with covariance estimates
 
-<Image src={MatchScan} alt="Simulink MatchScan model for scan-line matching with EKF localization" style="max-width: 680px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={MatchScan} alt="Simulink MatchScan model for scan-line matching with EKF localization" layout="constrained" />
 
 This approach provided valuable insight into the scan-matching and EKF fusion pipeline. Intermittent NaN values in the raw scan data highlighted the importance of data validation upstream of any state estimator, and led the team toward the more robust ROS2 toolchain.
 
@@ -98,7 +105,7 @@ This approach provided valuable insight into the scan-matching and EKF fusion pi
 
 Near the end of the semester, the team transitioned to a **ROS2/Nav2** stack, which produced significantly stronger localization performance:
 
-<Image src={ROS2Arch} alt="ROS2/Nav2 software architecture diagram" style="max-width: 800px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={ROS2Arch} alt="ROS2/Nav2 software architecture diagram" layout="constrained" />
 
 The Nav2 stack included:
 - **SLAM Toolbox:** map building and scan matching from the RPLIDAR A2

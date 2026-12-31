@@ -1,38 +1,32 @@
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
+# Dependencies and generated files
 node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
-.DS_Store
-
-# jetbrains setting folder
-.idea/
-
-# local validation artifacts
+dist/
+.astro/
 tmp/
-/career.yaml
-/career.yml
+playwright-report/
+test-results/
+*.log
+
+# Private inputs, drafts and render output
+.env
+.env.*
+!.env.example
+secrets/
+private/
+career.yaml
+career.yml
+project-highlights.y*ml
+Ryan_Hailey_CV.y*ml
 /resume/
-/private/
-**/rendercv_output/
-.claude/settings.local.json
+rendercv_output/
 *.pdf
 /public/resume/*
 !/public/resume/Ryan_Hailey_CV.pdf
 
-# local project instructions, not for public repo
-CLAUDE.md
+# Local editor and agent preferences
+.DS_Store
+.idea/
+CLAUDE.local.md
+.claude/settings.local.json
+.vscode/settings.json
+.taste-skill/

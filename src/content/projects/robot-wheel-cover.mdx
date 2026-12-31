@@ -2,6 +2,7 @@
 title: 'RoboMasters Robot Development'
 description: 'Drivetrain lead for UTA RoboMasters across three robots: designing suspension, chassis, and wheel systems for ARC North America at Purdue.'
 image: '../../assets/images/projects/wheel-cover/robot-competition.jpg'
+imageAlt: RoboMasters robot at competition
 tags: ['Design', 'Hardware', 'CAD', 'FEA', 'Research']
 sortOrder: 2
 technologies: ['SolidWorks', 'Onshape', 'Fusion 360', 'Ansys', '3D Printing', 'RoboMasters']
@@ -15,7 +16,7 @@ ownership:
   - Chassis structural simulation
 ---
 
-import {Image} from 'astro:assets';
+import { Image } from 'astro:assets';
 import RobotFront from '../../assets/images/projects/wheel-cover/robot-front.jpg';
 import RobotAssembled from '../../assets/images/projects/wheel-cover/robot-assembled.jpeg';
 import TeamWork from '../../assets/images/projects/wheel-cover/team-assembly.jpg';
@@ -41,13 +42,13 @@ Taking on the drivetrain lead role meant owning every aspect of how these robots
 - **Repairs:** Diagnosing and fixing drivetrain failures under time pressure between practice sessions and competition runs
 - **Team leadership:** Coordinating the drivetrain sub-team, assigning tasks, unblocking teammates, and keeping build progress on schedule
 
-<Image src={RobotsWorkbench} alt="Multiple robots in various stages of assembly on the workbench" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={RobotsWorkbench} alt="Multiple robots in various stages of assembly on the workbench" layout="constrained" />
 
 ## Drivetrain Design
 
 All three robots use **mecanum wheels** for omnidirectional movement, which places unique lateral and diagonal load demands on the suspension and wheel mounts compared to a conventional differential drive. Each wheel hub is independently suspended to maintain ground contact across uneven arena surfaces and absorb impacts from combat.
 
-<Image src={RobotFront} alt="Front view of the Standard robot showing mecanum wheel suspension geometry" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={RobotFront} alt="Front view of the Standard robot showing mecanum wheel suspension geometry" layout="constrained" />
 
 Key design considerations across all three robots:
 
@@ -60,9 +61,9 @@ Key design considerations across all three robots:
 
 Design work is split across tools depending on the task. **SolidWorks** is used for detailed part modeling and assemblies where parametric control and mate constraints are critical. **Onshape** supports collaborative work when multiple team members need to access and edit the same assembly simultaneously. **Fusion 360** is used for organic geometry and integrated CAM when parts go directly to the machine shop.
 
-<Image src={OnshapeAssembly} alt="Onshape full robot assembly for RoboMasters Season 2" style="max-width: 750px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={OnshapeAssembly} alt="Onshape full robot assembly for RoboMasters Season 2" layout="constrained" />
 
-<Image src={WheelCoverCAD} alt="SolidWorks model of the wheel cover alongside the full robot assembly" style="max-width: 700px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={WheelCoverCAD} alt="SolidWorks model of the wheel cover alongside the full robot assembly" layout="constrained" />
 
 Structural validation is done in **Ansys**, with FEA used to check stress concentrations in suspension arms and chassis mounting points under worst-case loading. This has caught several design issues before parts were manufactured.
 
@@ -70,12 +71,12 @@ Structural validation is done in **Ansys**, with FEA used to check stress concen
 
 Most drivetrain components are 3D printed on a Bambu printer. Print orientation is chosen to align layer lines with primary load paths, and infill and wall count are adjusted based on Ansys results. Metal parts (shafts, brackets, hardware) are sourced or machined in the campus shop.
 
-<Image src={RobotAssembled} alt="Fully assembled Standard robot with LED underglow" style="max-width: 500px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={RobotAssembled} alt="Fully assembled Standard robot with LED underglow" layout="constrained" />
 
 Assembly involves close coordination with the electrical sub-team to route motor and encoder wiring through the chassis without interfering with suspension travel. Clearance checks are done in the CAD assembly before physical build to catch interference early.
 
 ## Team and Competition
 
-<Image src={TeamWork} alt="Team members assembling the turret section of a competition robot" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={TeamWork} alt="Team members assembling the turret section of a competition robot" layout="constrained" />
 
 The team is preparing all three robots for **ARC North America at Purdue**, where they will compete against university teams from across the continent. Getting three distinct robots to competition-ready condition simultaneously requires careful prioritization: critical drivetrain systems are built and tested first, with cosmetic and secondary components completed as time allows.

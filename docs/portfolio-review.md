@@ -1,0 +1,37 @@
+# Portfolio review · Issue [#1](https://github.com/RyanHailey21/ME_Portfolio/issues/1)
+
+## Review a build
+
+Run `npm ci`, then `npm run dev`. Open the server's `/ME_Portfolio/` and `/ME_Portfolio/projects/j65-graphite/` routes. Install Chromium with `npx playwright install chromium --only-shell`, then run `npm audit` and `npm run verify` before release. Pull requests validate the site. Only main can publish.
+
+## Editorial notes
+
+| Finding | Proposed action |
+| --- | --- |
+| Résumé | Serve only the approved PDF from `public/resume/Ryan_Hailey_CV.pdf`. |
+| Ryan confirmed that he designed the entire ARC arm from scratch. The ARC repository credits Wang et al. for the mechanism inspiration. | Keep authorship of the arm distinct from the mechanism reference. The bench clips do not establish a drive revision, load rating or integrated test. |
+| The public guide contains CAD illustrations. | Replace the two labeled photo slots with approved photos of the integrated arm and the bearing interface. Keep each image tied to its actual revision. |
+
+## Project editing
+
+Add a `featured` object to the project MDX to select it for the homepage. Set `order`, `outcome` and `alt`. Use an optional card-specific `image` when a detail page's cover is unsuitable. The first selected project supplies the homepage illustration sequence. Keep three or four selections. The project index still uses `sortOrder`.
+
+Provide a `status` for every selection. Use Concept for early work, In development for active builds, Prototype validated for a specific documented test and Completed for a concluded scope. Record the actual result and limits in the narrative. The schema requires linked evidence for Prototype validated.
+
+The `caseStudy` block selects the new layout. Edit the body, source links and figure captions in the MDX. The homepage opens with the gripper and disc. The case study opens with the rollers and cover, then sorts the assembly section by guide step. Both pages cycle through three pairs of inline models. Each visible model turns at four degrees per second until it gets focus or pointer input. The controls can restart rotation. Reduced motion keeps the camera and drive still until explicitly started. Drag horizontally or use the arrow keys to rotate. Pinch or use the zoom buttons for a closer look. Vertical scrolling stays available over models. Static CAD images and native video controls remain available without JavaScript.
+
+The seven GLBs in `src/assets/models/j65/` come from the Rev M `cad/ARC.sc` and `cad/J65.sc` assemblies in J65-Graphite at commit `1b5d36a`. SolidCraft exported meshes at 0.085 mm chord tolerance. The detail models isolate and separate components for inspection using the assembly recipes as a reference. These meshes are for visual inspection. Use `model` paths relative to `src/assets/models/` without the extension, for example `j65/arm`. List pairs of distinct model keys in `caseStudy.pairs` in homepage order. The case study begins on the second pair when present. Optional `camera.angles` specify azimuth and polar angle in degrees. Use `camera.wideDistance` to adjust the orbit distance in percent on wide displays. gltfpack compressed the geometry with Meshopt. The viewer and the decoder load locally on demand.
+
+The separate `cycle.glb` shows the open Rev M drive. The 40-second animation uses four groups from the CAD assembly. In [the CAD pose checks](https://github.com/RyanHailey21/J65-Graphite/blob/1b5d36a/tools/motion.py), the pin frame is fixed, the crank angle is θ and the load and disc angle is φ = −θ/60. The exported disc already has a 0.6 mm offset, so its translation in the CAD plane is 0.6 × (cos θ − cos φ, sin θ − sin φ) mm. The glTF axes map (x, y, z) to (x, z, −y). The baked clip samples the movement at 60 Hz, with standard glTF interpolation between keyframes. The colored input mark and playback speed are illustration choices. The view omits the front cover and carrier face. It does not establish a physical speed, individual bearing spin, contact forces or load capacity.
+
+The three bench videos in `public/videos/j65/` are silent H.264 excerpts. Each has a local poster and an adjacent motion description. Keep the two missing photo slots until the specific fit and assembly are visible.
+
+The six PNGs under `src/assets/images/projects/j65/` are native CAD illustrations embedded in the [ARC-07 v2 offline guide](https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2). The cover supplies `arm`. Steps 7, 9, 15, 16 and 41 supply `rollers`, `disc`, `cover`, `shoulder` and `gripper`. The gold parts identify additions in each step. Keep the original transparent margins when replacing these plates or set `poster.width` and `poster.top` in each figure as percentages of its frame.
+
+## Design and maintenance
+
+Edit the shared palette, typography, spacing, media radius, page widths and Tailwind aliases in `src/styles/global.css`. The archive and homepage use the shared `.picture` preview. Project articles use `src/styles/article.css`. Layouts with assembly models use `src/styles/case-study.css`. Keep project-specific images, framing and evidence in MDX and avoid per-image inline styles.
+
+The four older videos retain their original URLs. Their H.264 streams are stored in fast-start MP4 containers with AAC audio. Each uses a same-path `.jpg` poster and native playback controls.
+
+The shared site uses the Parts composition, Instrument Sans typography and Mechanism palette. The comparison routes have been retired. See [the repository audit](repo-audit.md) for remaining editorial, maintenance and privacy issues. Preserve the existing URLs, including the original drone slug.

@@ -1,0 +1,70 @@
+import { test, expect } from '@playwright/test';
+import type { ModelViewerElement } from '@google/model-viewer';
+
+const study = 'projects/j65-graphite/';
+const drive = '[data-model="cycle"]';
+
+test('visible models rotate independently until handled', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('cad-part[data-ready]')).toHaveCount(2);
+  const models = page.locator('model-viewer');
+  const yaw = (i: number) =>
+    models.nth(i).evaluate((el: ModelViewerElement) => el.turntableRotation);
+  await expect.poll(() => yaw(0)).toBeGreaterThan(0);
+  await models.first().click();
+  await expect(models.first()).toHaveJSProperty('autoRotate', false);
+  const stopped = await yaw(0);
+  const other = await yaw(1);
+  await expect.poll(() => yaw(1)).toBeGreaterThan(other + 0.03);
+  expect(await yaw(0)).toBe(stopped);
+  await page.getByRole('button', { name: 'Next pair of models' }).click();
+  await expect(page.locator('cad-part[data-ready]:visible')).toHaveCount(2);
+});
+
+test('drive runs independently and can be paused and resumed', async ({ page }) => {
+  await page.goto(study);
+  const part = page.locator(drive);
+  await part.scrollIntoViewIfNeeded();
+  const model = part.locator('model-viewer');
+  const time = () => model.evaluate((el: ModelViewerElement) => el.currentTime);
+  await expect(model).toHaveJSProperty('duration', 40);
+  await expect.poll(time).toBeGreaterThan(0);
+  await part.getByRole('button', { name: 'Pause drive' }).click();
+  await expect(model).toHaveJSProperty('paused', true);
+  await expect(model).toHaveJSProperty('autoRotate', false);
+  const paused = await time();
+  await part.getByRole('button', { name: 'Play drive' }).click();
+  await expect.poll(time).toBeGreaterThan(paused);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(model).toHaveJSProperty('paused', true);
+});
+
+test('reduced motion on mobile starts still and allows explicit play', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(study);
+  const part = page.locator(drive);
+  await part.scrollIntoViewIfNeeded();
+  const model = part.locator('model-viewer');
+  await expect(part.getByText('Play drive')).toBeVisible();
+  await expect(model).toHaveJSProperty('autoRotate', false);
+  await expect(model).toHaveJSProperty('paused', true);
+  await part.getByRole('button', { name: 'Play drive' }).click();
+  await expect(model).toHaveJSProperty('paused', false);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('archive topics come from the project records', async ({ page }) => {
+  await page.goto('projects/');
+  await page.getByRole('checkbox', { name: 'Robotics', exact: true }).press('Space');
+  await expect(page.locator('[data-tags]:visible')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /J65 Graphite/ })).toBeVisible();
+});
+
+test('the drive keeps a static image without scripts', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto(study);
+  await expect(page.locator(drive + ' img')).toBeVisible();
+  await expect(page.locator(drive + ' button:visible')).toHaveCount(0);
+  await page.close();
+});

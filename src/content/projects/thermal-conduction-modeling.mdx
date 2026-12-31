@@ -2,13 +2,13 @@
 title: 'Thermal Conduction in Distributed Parameter Systems'
 description: 'Analysis of coupled thermal conduction and convection in rod-sphere systems using distributed parameter modeling and symbolic mathematics'
 image: '../../assets/images/projects/thermal-conduction-modeling/ThermalSchematic.jpg'
-tags: ['Code', 'Research', 'Matlab']
+imageAlt: Two thermal masses connected by a conducting rod
+tags: ['Code', 'Research', 'MATLAB']
 technologies: ['MATLAB', 'Heat Transfer', 'Distributed Parameters', 'Symbolic Math', 'Differential Equations']
 sortOrder: 6
-githubUrl: 'https://github.com/username/thermal-distributed-systems'
 ---
 
-import {Image} from 'astro:assets';
+import { Image } from 'astro:assets';
 import TemperatureEvolution from '../../assets/images/projects/thermal-conduction-modeling/TemperatureEvolution.jpeg';
 import DistributedModel from '../../assets/images/projects/thermal-conduction-modeling/DistributedModel.jpeg';
 
@@ -49,7 +49,7 @@ h = 25;        % Heat transfer coefficient (W/m²-K)
 
 ## Distributed Parameter Solution
 
-<Image src={DistributedModel} alt="Distributed parameter model showing heat conduction along rod with boundary conditions" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={DistributedModel} alt="Distributed parameter model showing heat conduction along rod with boundary conditions" layout="constrained" />
 
 The rod temperature distribution follows the heat equation with boundary conditions imposed by the spherical thermal masses:
 
@@ -118,7 +118,7 @@ TLa_sol = simplify(sol.TLa);
 
 ## Temperature Evolution Results
 
-<Image src={TemperatureEvolution} alt="Temperature evolution showing convergence of both spheres to ambient temperature" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={TemperatureEvolution} alt="Temperature evolution showing convergence of both spheres to ambient temperature" layout="constrained" />
 
 Numerical simulation over 20,000 seconds revealed the thermal dynamics:
 

@@ -1,71 +1,278 @@
 ---
 import { Image } from 'astro:assets';
-import profilePhoto from '../assets/images/Profile Photo.webp';
-const baseUrl = import.meta.env.BASE_URL;
-const projectsUrl = `${baseUrl}/projects`;
-const aboutUrl = `${baseUrl}/#about`;
+import type { CollectionEntry } from 'astro:content';
+import { person, projects } from '../lib/profile';
+import Icon from './Icon.astro';
+import InlineModel from './InlineModel.astro';
+interface Props {
+  data: CollectionEntry<'projects'>['data'];
+  slug?: string;
+}
+const { data, slug } = Astro.props;
+const detail = !slug;
+const parts = [
+  ...(data.figures ?? []),
+  {
+    model: data.caseStudy?.model,
+    camera: data.caseStudy?.camera,
+    image: data.image,
+    title: data.caseStudy?.modelTitle ?? data.title,
+    alt: data.caseStudy?.alt ?? data.title,
+  },
+];
+// The collection schema validates both model keys in each pair.
+const views = (data.caseStudy?.pairs ?? []).map((pair) =>
+  pair.map((key) => parts.find((piece) => piece.model === key)!),
+);
+if (detail && views.length > 1) views.push(views.shift()!);
 ---
 
-<section class="min-h-[calc(100vh-4rem)] flex items-center">
-  <div class="max-w-6xl mx-auto px-6 py-20 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-16 items-center">
-
-      <!-- Text -->
-      <div>
-        <div class="flex items-center gap-3 mb-7 opacity-0 animate-fade-up" style="animation-delay: 0ms; animation-fill-mode: forwards;">
-          <span class="block w-8 h-px bg-brass flex-shrink-0"></span>
-          <span class="font-mono text-xs text-brass tracking-[0.2em] uppercase">Mechanical Engineer</span>
-        </div>
-
-        <h1 class="font-display font-light leading-[0.9] text-chalk mb-8 opacity-0 animate-fade-up" style="animation-delay: 80ms; animation-fill-mode: forwards;">
-          <span class="block text-6xl md:text-7xl lg:text-8xl">Ryan</span>
-          <span class="block text-6xl md:text-7xl lg:text-8xl italic text-brass">Hailey</span>
-        </h1>
-
-        <p class="text-chalk-secondary text-lg leading-relaxed max-w-lg mb-3 opacity-0 animate-fade-up" style="animation-delay: 180ms; animation-fill-mode: forwards;">
-          Current interests include robotics, automation, lifting weights and longevity.
-          I'm a little obsessed with learning how things work.
+<section class="opening">
+  <model-pairs class="wrap stage">
+    <div class="type">
+      {detail && (
+        <p class="subhead">
+          {data.caseStudy?.subtitle} · {data.status}
         </p>
-
-        <p class="font-mono text-xs text-chalk-muted tracking-[0.15em] mb-10 opacity-0 animate-fade-up" style="animation-delay: 240ms; animation-fill-mode: forwards;">
-          BS MECHANICAL ENGINEERING · UT ARLINGTON · CLASS OF 2026
-        </p>
-
-        <div class="flex flex-wrap gap-3 opacity-0 animate-fade-up" style="animation-delay: 320ms; animation-fill-mode: forwards;">
-          <a href={projectsUrl}
-             class="inline-flex items-center gap-2 px-6 py-3 bg-brass text-ink text-sm font-medium tracking-wide rounded hover:bg-brass-light transition-colors duration-200">
-            View Projects
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a href={aboutUrl}
-             class="inline-flex items-center gap-2 px-6 py-3 border border-ink-line text-sm font-medium text-chalk-secondary tracking-wide rounded hover:border-chalk-muted hover:text-chalk transition-colors duration-200">
-            About Me
-          </a>
+      )}
+      <h1>{detail ? data.title : person.name}</h1>
+      <p class="intro">
+        {detail
+          ? data.description
+          : 'I design robots, build prototypes and write software to automate CAD.'}
+      </p>
+      <a class="action primary" href={slug ? projects + slug + '/' : '#story'}>
+        {slug ? 'Explore ' + data.title : 'Read the design notes'}
+        <Icon name={slug ? 'right' : 'down'} size={20} />
+      </a>
+      {views.length > 0 && (
+        <div class="browse" hidden>
+          {views.length > 1 && (
+            <button aria-label="Previous pair of models">
+              <Icon name="left" />
+            </button>
+          )}
+          <span class="hint">
+            <Icon name="cube" size={16} />
+            <span class="gesture">Drag to rotate</span>
+            <span class="static-hint">CAD views</span>
+          </span>
+          {views.length > 1 && (
+            <button aria-label="Next pair of models">
+              <Icon name="right" />
+            </button>
+          )}
+          <span aria-live="polite" class="sr-only"></span>
         </div>
-      </div>
-
-      <!-- Photo -->
-      <div class="hidden lg:flex justify-end opacity-0 animate-fade-up" style="animation-delay: 140ms; animation-fill-mode: forwards;">
-        <div class="relative">
-          <div class="absolute -inset-3 border border-ink-line rounded-sm pointer-events-none"></div>
-          <div class="absolute -bottom-3 -right-3 w-full h-full border border-brass/25 rounded-sm pointer-events-none"></div>
-          <div class="relative w-80 h-80 xl:w-96 xl:h-96 overflow-hidden rounded-xl">
-            <Image
-              src={profilePhoto}
-              alt="Ryan Hailey"
-              loading="eager"
-              fetchpriority="high"
-              class="w-full h-full object-cover scale-125 object-[center_60%]"
-            />
-          </div>
-          <div class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-brass -translate-y-1 translate-x-1 pointer-events-none"></div>
-          <div class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-brass translate-y-1 -translate-x-1 pointer-events-none"></div>
-        </div>
-      </div>
-
+      )}
     </div>
-
-  </div>
+    {views.map((pair, index) => (
+      <div
+        class="pair"
+        hidden={index !== 0}
+        data-label={pair.map((piece) => piece.title).join(' and ')}
+      >
+        {pair.map((piece, i) => (
+          <div class={'piece piece-' + i}>
+            <InlineModel model={piece.model} camera={piece.camera} title={piece.title} hero>
+              <Image
+                alt={piece.alt}
+                src={piece.image}
+                widths={[640, 1000, 1500]}
+                sizes="(max-width: 799px) 90vw, 65vw"
+                quality={94}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            </InlineModel>
+          </div>
+        ))}
+      </div>
+    ))}
+  </model-pairs>
 </section>
+<script>
+  class ModelPairs extends HTMLElement {
+    connectedCallback() {
+      const pairs = [...this.querySelectorAll<HTMLElement>('.pair')];
+      if (!pairs.length) return;
+      this.querySelector<HTMLElement>('.browse')!.hidden = false;
+      const announce = this.querySelector<HTMLElement>('[aria-live]')!;
+      let active = 0;
+      this.querySelectorAll<HTMLButtonElement>('.browse button').forEach((button, i) => {
+        button.onclick = () => {
+          pairs[active].hidden = true;
+          active = (active + (i ? 1 : -1) + pairs.length) % pairs.length;
+          pairs[active].hidden = false;
+          announce.textContent = pairs[active].dataset.label!;
+        };
+      });
+    }
+  }
+  customElements.define('model-pairs', ModelPairs);
+</script>
+<style>
+  .opening {
+    overflow: clip;
+  }
+  .stage,
+  .type {
+    display: grid;
+    place-items: center;
+    position: relative;
+    text-align: center;
+  }
+  .stage {
+    min-height: clamp(570px, 47vw, 765px);
+    padding: 64px 0 75px;
+  }
+  .type {
+    z-index: 1;
+  }
+  h1 {
+    font-size: clamp(68px, 8.7vw, 146px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    font-weight: 520;
+  }
+  .intro {
+    color: var(--muted);
+    font-size: clamp(20px, 1.75vw, 29px);
+    line-height: 1.36;
+    max-width: 20em;
+    text-wrap: balance;
+    margin-top: 24px;
+  }
+  .subhead {
+    margin-bottom: 18px;
+    color: var(--muted);
+  }
+  .primary {
+    gap: 24px;
+    background: var(--gold);
+    color: var(--base);
+    font-size: 17px;
+    border-radius: 99px;
+    min-height: 54px;
+    padding: 12px 25px;
+    margin-top: 32px;
+  }
+  .primary:hover {
+    background: var(--paper);
+  }
+  .pair {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .browse:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    margin-top: 12px;
+    color: var(--muted);
+  }
+  .browse button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  .browse button:hover {
+    background: var(--panel);
+  }
+  .hint {
+    display: flex;
+    justify-content: center;
+    min-width: 126px;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 520;
+  }
+  .stage:has(.pair:not([hidden]) [data-ready]) .static-hint,
+  .stage:not(:has(.pair:not([hidden]) [data-ready])) .gesture {
+    display: none;
+  }
+  .piece {
+    position: absolute;
+    pointer-events: auto;
+    translate: -50% -50%;
+    width: 30%;
+    aspect-ratio: 0.88;
+    max-height: 83%;
+  }
+  .piece img {
+    position: absolute;
+    max-width: none;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 205%;
+    filter: drop-shadow(0 22px 18px #0005);
+    pointer-events: none;
+  }
+  .piece-0 {
+    left: 8%;
+    top: 38%;
+  }
+  .piece-1 {
+    left: 92%;
+    top: 59%;
+  }
+  @media (min-width: 800px) and (max-width: 1100px) {
+    .piece-0 {
+      top: 31%;
+      left: 7%;
+    }
+    .piece-1 {
+      top: 65%;
+      left: 93%;
+    }
+  }
+  @media (max-width: 799px) {
+    .stage {
+      min-height: 0;
+      padding: min(49vw, 290px) 0 min(55vw, 320px);
+    }
+    h1 {
+      font-size: 13.6vw;
+    }
+    .intro {
+      max-width: 18em;
+      margin-top: 18px;
+    }
+    .primary {
+      font-size: 16px;
+      padding: 10px 21px;
+      min-height: 48px;
+      margin-top: 23px;
+    }
+    .piece {
+      width: min(54%, 300px);
+      aspect-ratio: 1;
+    }
+    .piece-0 {
+      left: 24%;
+      top: min(24vw, 143px);
+    }
+    .piece-1 {
+      left: 76%;
+      top: calc(100% - min(28vw, 164px));
+    }
+    .browse {
+      margin-top: 8px;
+    }
+  }
+  @media (max-width: 380px) {
+    .intro {
+      max-width: 15em;
+      font-size: 18px;
+    }
+    .subhead {
+      font-size: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Box,
+  Camera,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+} from '@lucide/astro';
+
+const icons = {
+  right: ArrowRight,
+  left: ArrowLeft,
+  down: ArrowDown,
+  external: ArrowUpRight,
+  cube: Box,
+  photo: Camera,
+  plus: Plus,
+  minus: Minus,
+  reset: RotateCcw,
+  play: Play,
+  pause: Pause,
+};
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+const Glyph = icons[name];
+---
+
+<Glyph size={size} stroke-width={1.7} aria-hidden="true" />

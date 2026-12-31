@@ -1,0 +1,297 @@
+---
+import Icon from './Icon.astro';
+import type { CollectionEntry } from 'astro:content';
+import { home } from '../lib/profile';
+
+interface Props {
+  model?: string;
+  title: string;
+  camera?: NonNullable<CollectionEntry<'projects'>['data']['caseStudy']>['camera'];
+  animation?: string;
+  hero?: boolean;
+}
+const { model, title, camera, animation, hero = false } = Astro.props;
+const files = import.meta.glob<string>('../assets/models/**/*.glb', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const url = model && files['../assets/models/' + model + '.glb'];
+if (model && !url) throw Error('Missing 3D asset for ' + title);
+---
+
+<cad-part
+  class:list={{ hero }}
+  data-model={model?.split('/').at(-1)}
+  data-angle={camera?.angles?.map((angle) => angle + 'deg').join(' ')}
+  data-wide-distance={camera?.wideDistance}
+  data-src={url}
+  data-title={title}
+  data-decoder={home + 'meshopt.js'}
+>
+  <slot />
+  {animation && (
+    <button type="button" class="cycle" data-animation={animation} hidden>
+      <Icon name="play" size={16} />
+      <Icon name="pause" size={16} />
+      <span>Play {animation}</span>
+    </button>
+  )}
+  <div class="tools" hidden>
+    <button type="button" class="spin">
+      <Icon name="play" />
+      <Icon name="pause" />
+    </button>
+    <button type="button" aria-label={'Zoom out on ' + title} title="Zoom out" data-zoom="-3">
+      <Icon name="minus" />
+    </button>
+    <button type="button" aria-label={'Reset ' + title + ' view'} title="Reset view">
+      <Icon name="reset" />
+    </button>
+    <button type="button" aria-label={'Zoom in on ' + title} title="Zoom in" data-zoom="3">
+      <Icon name="plus" />
+    </button>
+  </div>
+</cad-part>
+<script>
+  // Hidden guide steps and hero pairs should not fetch or initialize their models.
+  const visible = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.intersectionRect.width) continue;
+      visible.unobserve(entry.target);
+      (entry.target as CadPart).loadModel();
+    }
+  });
+
+  class CadPart extends HTMLElement {
+    private motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    private stopMotion = () => {
+      const model = this.querySelector('model-viewer');
+      if (!model) return;
+      model.autoRotate = false;
+      this.updateSpin(false);
+      model.pause();
+    };
+    private updateSpin(rotating: boolean) {
+      const button = this.querySelector<HTMLButtonElement>('.spin')!;
+      button.toggleAttribute('data-playing', rotating);
+      button.title = rotating ? 'Pause rotation' : 'Start rotation';
+      button.setAttribute('aria-label', button.title + ' · ' + this.dataset.title);
+    }
+    connectedCallback() {
+      this.motion.addEventListener('change', this.stopMotion);
+      if (this.dataset.src && !this.querySelector('model-viewer')) visible.observe(this);
+    }
+    disconnectedCallback() {
+      this.motion.removeEventListener('change', this.stopMotion);
+      visible.unobserve(this);
+    }
+    async loadModel() {
+      const tools = this.querySelector<HTMLElement>('.tools')!;
+      const cycle = this.querySelector<HTMLButtonElement>('.cycle');
+      const poster = this.querySelector('img')!;
+      const lib = await import('@google/model-viewer').catch(() => null);
+      if (!lib || !this.isConnected) return;
+      lib.ModelViewerElement.meshoptDecoderLocation = this.dataset.decoder!;
+      const model = document.createElement('model-viewer');
+      const fallback = () => {
+        this.removeAttribute('data-ready');
+        tools.hidden = true;
+        if (cycle) cycle.hidden = true;
+        poster.hidden = false;
+        model.remove();
+      };
+      try {
+        const wide = this.clientWidth > this.clientHeight * 1.25;
+        const angle = this.dataset.angle ?? '32deg 60deg';
+        const distance = wide ? (this.dataset.wideDistance ?? 103) : 103;
+        const orbit = angle + ' ' + distance + '%';
+        model.setAttribute('camera-controls', '');
+        model.setAttribute('disable-pan', '');
+        model.setAttribute('touch-action', 'pan-y');
+        model.setAttribute('interaction-prompt', 'none');
+        model.setAttribute('environment-image', 'neutral');
+        model.setAttribute('camera-orbit', orbit);
+        model.setAttribute('exposure', '0.72');
+        model.setAttribute('shadow-intensity', '0.4');
+        model.setAttribute('rotation-per-second', '4deg');
+        model.autoRotateDelay = 0;
+        model.autoRotate = !this.motion.matches;
+        this.updateSpin(model.autoRotate);
+        // Turntable and internal drive are independent. Leave the user's camera where they put it.
+        const takeControl = () => {
+          if (model.autoRotate) {
+            model.autoRotate = false;
+            this.updateSpin(false);
+          }
+          this.dataset.moved = '';
+        };
+        model.addEventListener('pointerdown', takeControl);
+        model.addEventListener('focusin', takeControl);
+        if (cycle) {
+          const update = () => {
+            cycle.toggleAttribute('data-playing', !model.paused);
+            cycle.querySelector('span')!.textContent = (model.paused ? 'Play ' : 'Pause ') + cycle.dataset.animation;
+          };
+          model.addEventListener('play', update);
+          model.addEventListener('pause', update);
+          cycle.onclick = () => {
+            takeControl();
+            if (model.paused) model.play();
+            else model.pause();
+          };
+        }
+        const context = this.classList.contains('hero')
+          ? 'overview'
+          : this.closest('assembly-viewer')
+            ? 'assembly guide'
+            : 'design notes';
+        const label = this.dataset.title + ' · ' + context;
+        model.alt = label + '. Drag or use arrow keys to rotate.';
+        // model-viewer gives every live region the same default landmark name.
+        model.shadowRoot
+          ?.querySelector('[role="region"][aria-label="Live announcements"]')
+          ?.setAttribute('aria-label', label + ' camera position');
+        // Let regular wheel and trackpad scrolling pass through to the page.
+        model.addEventListener(
+          'wheel',
+          (event) => {
+            if (event.isTrusted && !event.ctrlKey && !event.metaKey) event.stopPropagation();
+          },
+          { capture: true, passive: true },
+        );
+        model.addEventListener('error', fallback, { once: true });
+        model.addEventListener(
+          'load',
+          () => {
+            poster.hidden = true;
+            this.dataset.ready = '';
+            tools.hidden = false;
+            if (cycle && model.availableAnimations.length) {
+              cycle.hidden = false;
+              if (!this.motion.matches) model.play();
+            }
+          },
+          { once: true },
+        );
+        model.addEventListener('camera-change', (event) => {
+          if (event instanceof CustomEvent && event.detail.source === 'user-interaction') {
+            takeControl();
+          }
+        });
+        for (const button of tools.querySelectorAll('button')) {
+          button.onclick = () => {
+            if (button.classList.contains('spin')) {
+              model.autoRotate = !model.autoRotate;
+              this.updateSpin(model.autoRotate);
+              return;
+            }
+            takeControl();
+            if (button.dataset.zoom) {
+              model.zoom(Number(button.dataset.zoom));
+            } else {
+              model.resetTurntableRotation();
+              model.cameraOrbit = orbit;
+              model.fieldOfView = 'auto';
+              model.cameraTarget = 'auto auto auto';
+              model.jumpCameraToGoal();
+              this.removeAttribute('data-moved');
+            }
+          };
+        }
+        this.insertBefore(model, tools);
+        model.src = this.dataset.src!;
+      } catch {
+        fallback();
+      }
+    }
+  }
+  customElements.define('cad-part', CadPart);
+</script>
+<style>
+  cad-part {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  cad-part :global(model-viewer) {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    --progress-bar-height: 0;
+    --poster-color: transparent;
+    --poster-image: none;
+    touch-action: pan-y;
+  }
+  cad-part[data-ready] :global(model-viewer) {
+    opacity: 1;
+  }
+  cad-part:focus-within :global(model-viewer:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: -3px;
+  }
+  .tools:not([hidden]) {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    background: color-mix(in srgb, var(--base) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--paper) 19%, transparent);
+    border-radius: 60px;
+    z-index: 1;
+    transition: opacity 0.16s;
+  }
+  .cycle:not([hidden]) {
+    position: absolute;
+    left: 12px;
+    bottom: -32px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--base) 93%, transparent);
+    color: var(--paper);
+    font-size: 14px;
+    line-height: 1.5;
+    z-index: 1;
+  }
+  .cycle :global(svg) {
+    color: var(--gold);
+  }
+  :is(.cycle, .spin)[data-playing] :global(svg:first-child),
+  :is(.cycle, .spin):not([data-playing]) :global(svg:nth-child(2)) {
+    display: none;
+  }
+  .tools button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .tools button:hover {
+    background: color-mix(in srgb, var(--paper) 7%, transparent);
+  }
+  .tools button:focus-visible {
+    outline-offset: -2px;
+  }
+  .hero .tools {
+    top: auto;
+    bottom: 0;
+    right: 50%;
+    translate: 50% 0;
+  }
+  cad-part:not(:focus-within, [data-moved]) .tools {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    cad-part:not(:focus-within, [data-moved]):hover .tools {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+</style>

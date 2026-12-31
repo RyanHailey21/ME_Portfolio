@@ -1,16 +1,14 @@
 ---
 title: 'Shaker Bottle Design, Manufacturing, and Market Analysis'
-description: 'Designed and implemented a plan to bring an innovative shaker bottle to market.'
+description: 'A team manufacturing plan covering component design, tooling, assembly and production costs for a shaker bottle.'
 image: '../../assets/images/projects/bottle-service/WaterBottleRender.jpg'
-tags: ['CAD', 'Solidworks']
+imageAlt: CAD rendering of the assembled shaker bottle
+tags: ['CAD', 'SolidWorks']
 sortOrder: 3
-technologies: ['Solidworks', 'Excel', 'Word', 'A lot of Research']
-githubUrl: ''
-videoUrl: ''
+technologies: ['SolidWorks', 'Excel', 'Word', 'Market research']
 ---
 
 import { Image } from 'astro:assets';
-// Use the exact filenames and order as in the bottle-service folder:
 import Image1 from '../../assets/images/projects/bottle-service/image1.jpeg';
 import Image2 from '../../assets/images/projects/bottle-service/image2.png';
 import Image3 from '../../assets/images/projects/bottle-service/image3.jpeg';
@@ -34,10 +32,7 @@ import Image20 from '../../assets/images/projects/bottle-service/image20.jpeg';
 import Image21 from '../../assets/images/projects/bottle-service/image21.png';
 import Image22 from '../../assets/images/projects/bottle-service/image22.png';
 
-# MAE 3344 Manufacturing Group Project
-
-# Bottle Service
-
+## MAE 3344 Manufacturing Group Project
 
 **Members**
 
@@ -56,12 +51,12 @@ import Image22 from '../../assets/images/projects/bottle-service/image22.png';
 <Image
   src={Image1}
   alt="Bottle Drawing 1"
-  style="max-width:525px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image2}
   alt="Bottle Drawing 2"
-  style="max-width:520px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Material:** PP
@@ -80,12 +75,12 @@ The blow pressure is set to 1000 psi for the actual injection process into the p
 
 Once the preform has been set, the preform is moved to the blow section, where compressed air at 120 psi fills the preform into the final mold shape. Cooling for 10 seconds allows for finalizing of the shape and properties.
 
-## Traveler
+### Bottle traveler
 
 <Image
   src={Image3}
   alt="Bottle Traveler"
-  style="max-width:597px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 ## Lid
@@ -95,17 +90,17 @@ Once the preform has been set, the preform is moved to the blow section, where c
 <Image
   src={Image4}
   alt="Lid Drawing 1"
-  style="max-width:380px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image5}
   alt="Lid Drawing 2"
-  style="max-width:378px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image6}
   alt="Lid Drawing 3"
-  style="max-width:375px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Material:** HDPE
@@ -117,7 +112,7 @@ Reasoning for Material: HDPE was chosen as it is cheap, durable against fatigue,
 <Image
   src={Image7}
   alt="Lid Threaded Feature"
-  style="max-width:136px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 Reasoning for process: The external features for mounting the cap and lid as well as maintaining tighter dimensional tolerances to prevent spills necessitated some injection molding process. Due to the internal threading of the part, a turning operation would be required to remove the piece from the machine, at which screw injection was chosen for the process.
@@ -126,12 +121,12 @@ Reasoning for process: The external features for mounting the cap and lid as wel
 
 Feed zone is set 392F and nozzle to 446F. The rationale is similar to as discussed earlier in the case of PP. The melt temperature for HDPE is typically around 420F for high molecular weight HDPE (The selection for our parts). This means that we need the feed to have pellets reasonably close to the melt temperature so the nozzle can melt the entirety of the polymer without risking thermal shock. The injection speed for the Lid is set to slow, as threaded features need to be more carefully injected to ensure proper filling of all the thread features in the mold. Hold for 5 seconds to ensure features are set and material has sufficiently hardened.
 
-## Traveler
+### Lid traveler
 
 <Image
   src={Image8}
   alt="Lid Traveler"
-  style="max-width:510px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 ## Cap
@@ -141,17 +136,17 @@ Feed zone is set 392F and nozzle to 446F. The rationale is similar to as discuss
 <Image
   src={Image9}
   alt="Cap Drawing 1"
-  style="max-width:374px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image10}
   alt="Cap Drawing 2"
-  style="max-width:369px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image11}
   alt="Cap Drawing 3"
-  style="max-width:370px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Material:** HDPE
@@ -166,12 +161,12 @@ Reasoning for Process: The part is relatively simple and requires tighter dimens
 
 Feed zone is set 392F and nozzle to 446F. The rationale is similar to as discussed earlier in the case of PP. The melt temperature for HDPE is typically around 420F for high molecular weight HDPE (The selection for our parts). This means that we need the feed to have pellets reasonably close to the melt temperature so the nozzle can melt the entirety of the polymer without risking thermal shock. The injection speed for the Cap is set to fast, as non-threaded features do not need the same care as threaded features when molding. Hold for 5 seconds to ensure features are set and material has sufficiently hardened.
 
-## Traveler
+### Cap traveler
 
 <Image
   src={Image12}
   alt="Cap Traveler"
-  style="max-width:530px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 ## Hook
@@ -181,12 +176,12 @@ Feed zone is set 392F and nozzle to 446F. The rationale is similar to as discuss
 <Image
   src={Image13}
   alt="Hook Drawing 1"
-  style="max-width:545px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image14}
   alt="Hook Drawing 2"
-  style="max-width:547px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Material:** HDPE
@@ -201,12 +196,12 @@ Reasoning for Process: The hook is simple but requires moderate strength and tol
 
 Feed zone is set 392F and nozzle to 446F. The rationale is similar to as discussed earlier in the case of PP. The melt temperature for HDPE is typically around 420F for high molecular weight HDPE (The selection for our parts). This means that we need the feed to have pellets reasonably close to the melt temperature so the nozzle can melt the entirety of the polymer without risking thermal shock. The injection speed for the Hook is set to fast, as non-threaded features do not need the same care as threaded features when molding. Hold for 5 seconds to ensure features are set and material has sufficiently hardened.
 
-## Traveler
+### Hook traveler
 
 <Image
   src={Image15}
   alt="Hook Traveler"
-  style="max-width:544px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 ## Shaker Ball
@@ -216,7 +211,7 @@ Feed zone is set 392F and nozzle to 446F. The rationale is similar to as discuss
 <Image
   src={Image16}
   alt="Shaker Ball Drawing"
-  style="max-width:615px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Material:** 304 Stainless
@@ -236,7 +231,7 @@ Spooled 304 stainless wire of diam. 0.625 was chosen as it gives sufficient stre
 <Image
   src={Image17}
   alt="Shaker Ball Traveler"
-  style="max-width:452px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Post Processing/Cleaning:**
@@ -248,18 +243,18 @@ Sterilization by steam or boiling water will be used due to the low cost and no 
 <Image
   src={Image18}
   alt="Assembly 1"
-  style="max-width:513px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 <Image
   src={Image19}
   alt="Assembly 2"
-  style="max-width:584px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image20}
   alt="Assembly 3"
-  style="max-width:555px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 **Total Assembly Cost:**
@@ -271,9 +266,9 @@ Estimated to be ~$0.40-0.60
 | Part         | Material                  | Max Production Rate | Manufacturing Process                     |
 |--------------|---------------------------|---------------------|-------------------------------------------|
 | Bottle       | Polypropylene              | >10,000             | 2-piece injection blow molding            |
-| Lid          | High-density Polypropylene |                     | Screw Injection Molding                   |
-| Cap          | High-density Polypropylene |                     | Injection Molding                         |
-| Hook         | High-density Polypropylene |                     | Injection Molding                         |
+| Lid          | See component notes |                     | Screw Injection Molding                   |
+| Cap          | See component notes |                     | Injection Molding                         |
+| Hook         | See component notes |                     | Injection Molding                         |
 | Shaker Ball  | AISI 304 Stainless        |                     | CNC Wire Forming/Bender                  |
 
 The production rate will be adjusted to match what the expected number of bottles sold is to be, as the production rate for the projected processes we will choose likely exceeds the number of bottles to be sold.
@@ -281,12 +276,12 @@ The production rate will be adjusted to match what the expected number of bottle
 <Image
   src={Image21}
   alt="Cost Sheet/Document 42"
-  style="max-width:570px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 <Image
   src={Image22}
   alt="Cost Sheet/Document 44"
-  style="max-width:580px; width:100%; margin:2rem 0; border-radius:12px;"
+  layout="constrained"
 />
 
 ## References

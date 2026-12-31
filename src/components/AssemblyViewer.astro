@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import InlineModel from './InlineModel.astro';
+interface Props {
+  figures: NonNullable<CollectionEntry<'projects'>['data']['figures']>;
+}
+const { figures } = Astro.props;
+---
+
+<assembly-viewer class="viewer" role="region" aria-label="Assembly illustrations">
+  <div class="board blueprint">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    {figures.map((fig, index) => (
+      <div class="drawing" data-step={fig.step} hidden={index !== 0}>
+        <InlineModel title={fig.title} model={fig.model} camera={fig.camera}>
+          <Image
+            src={fig.image}
+            alt={fig.alt}
+            style={fig.poster && { width: fig.poster.width + '%', top: (fig.poster.top ?? 50) + '%' }}
+            widths={[950, 1500, 2100]}
+            sizes="(min-width: 840px) 85vw, 135vw"
+            quality={93}
+          />
+        </InlineModel>
+      </div>
+    ))}
+  </div>
+  <div class="toolbar">
+    <div class="captions" aria-live="polite" aria-atomic="true">
+      {figures.map((fig, i) => (
+        <div hidden={i !== 0}>
+          <div class="step">
+            <span class="label">Step {fig.step}</span> {fig.title}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="controls" hidden>
+      <button aria-label="Previous illustration">
+        <Icon name="left" />
+      </button>
+      <button aria-label="Next illustration">
+        <Icon name="right" />
+      </button>
+    </div>
+  </div>
+  <div class="notes">
+    {figures.map((fig, i) => (
+      <p hidden={i !== 0} class="copy">
+        {fig.caption}
+      </p>
+    ))}
+  </div>
+</assembly-viewer>
+
+<script>
+  class AssemblyViewer extends HTMLElement {
+    connectedCallback() {
+      const panels = this.querySelectorAll<HTMLElement>('.drawing');
+      const captions = this.querySelectorAll<HTMLElement>('.captions > div');
+      const notes = this.querySelectorAll<HTMLElement>('.notes p');
+      const controls = this.querySelector<HTMLElement>('.controls')!;
+      let active = 0;
+      controls.hidden = panels.length < 2;
+      controls.querySelectorAll('button').forEach((button, i) => {
+        button.onclick = () => {
+          active = (active + (i ? 1 : -1) + panels.length) % panels.length;
+          for (const group of [panels, captions, notes]) {
+            group.forEach((item, j) => (item.hidden = j !== active));
+          }
+        };
+      });
+    }
+  }
+  customElements.define('assembly-viewer', AssemblyViewer);
+</script>
+<style>
+  .viewer {
+    display: block;
+    min-width: 0;
+  }
+  .board {
+    aspect-ratio: 600/350;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  i {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    color: color-mix(in srgb, var(--muted) 55%, var(--panel));
+  }
+  i::before,
+  i::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  i::before {
+    height: 1px;
+    left: 0;
+    right: 0;
+    top: 50%;
+  }
+  i::after {
+    width: 1px;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+  }
+  i:nth-child(odd) {
+    left: 3%;
+  }
+  i:nth-child(even) {
+    right: 3%;
+  }
+  i:nth-child(-n + 2) {
+    top: 6%;
+  }
+  i:nth-child(n + 3) {
+    bottom: 6%;
+  }
+  .drawing {
+    position: absolute;
+    inset: 0;
+  }
+  .drawing img {
+    position: absolute;
+    width: 100%;
+    max-width: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 15px 11px #0004);
+  }
+  .toolbar,
+  .step,
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+  }
+  .toolbar {
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+  }
+  .step {
+    gap: 13px;
+    font-size: 15px;
+    font-weight: 540;
+    min-height: 44px;
+  }
+  .label {
+    white-space: nowrap;
+    border-right: 1px solid var(--line);
+    padding-right: 14px;
+  }
+  .controls {
+    gap: 9px;
+  }
+  button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line));
+    display: grid;
+    place-items: center;
+  }
+  button:hover {
+    border-color: var(--gold);
+  }
+  .notes {
+    margin-top: 10px;
+  }
+  @media (max-width: 600px) {
+    .step {
+      font-size: 13px;
+      gap: 8px;
+    }
+    .label {
+      padding-right: 8px;
+    }
+    .controls {
+      gap: 5px;
+    }
+    button {
+      width: 37px;
+      height: 37px;
+    }
+  }
+</style>

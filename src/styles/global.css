@@ -1,3 +1,228 @@
-@import "tailwindcss";
-@config "../../tailwind.config.mjs";
+@import 'tailwindcss';
 @plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --color-ink-line: var(--line);
+  --color-chalk-secondary: var(--muted);
+  --color-brass: var(--gold);
+}
+
+/* Shared by the project archive, homepage and long-form project layouts. */
+:root {
+  --sans: 'Instrument Sans Variable', Arial, sans-serif;
+  --radius: 8px;
+  --reading: 740px;
+  --section-gap: clamp(48px, 6vw, 80px);
+  --grid-gap: clamp(24px, 3vw, 48px);
+  --heading-weight: 550;
+  --heading-tracking: -0.035em;
+  --heading-size: clamp(32px, 3.4vw, 54px);
+  --chapter-size: clamp(29px, 3vw, 40px);
+  --story-size: clamp(17px, 1.3vw, 19px);
+  --copy-size: clamp(16px, 1.2vw, 18px);
+  --success: #82cda6;
+  color-scheme: dark;
+  --base: #121414;
+  --panel: #1d2020;
+  --line: #343736;
+  --paper: #fafaf7;
+  --muted: #bdc0bc;
+  --gold: #f3b457;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --measure: min(88%, 1360px);
+}
+html {
+  scroll-padding-top: 24px;
+}
+body {
+  background: var(--base);
+  color: var(--paper);
+  font: 480 17px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #92641a;
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+.skip {
+  position: absolute;
+  top: -80px;
+  padding: 12px;
+  background: var(--panel);
+  z-index: 2;
+}
+.skip:focus {
+  top: 8px;
+  left: 10px;
+}
+.wrap {
+  width: var(--measure);
+  margin-inline: auto;
+}
+a,
+button {
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
+}
+button {
+  cursor: pointer;
+}
+a:hover,
+button:hover {
+  color: var(--gold);
+}
+.label {
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.heading {
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  font-size: var(--heading-size);
+  line-height: 1.12;
+}
+.copy {
+  color: var(--muted);
+  line-height: 1.68;
+  font-size: var(--copy-size);
+}
+.action {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 620;
+  min-height: 48px;
+}
+/* Shared project previews and editorial typography. */
+.picture {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.35s;
+}
+a:hover .picture img,
+.project:hover .picture:not(.blueprint) img {
+  scale: 1.035;
+}
+.prose-invert {
+  --tw-prose-body: var(--muted);
+  --tw-prose-headings: var(--paper);
+  --tw-prose-links: var(--gold);
+  --tw-prose-bold: var(--paper);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--gold);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--paper);
+  --tw-prose-quote-borders: var(--gold);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--paper);
+  --tw-prose-pre-code: var(--muted);
+  --tw-prose-pre-bg: var(--panel);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+.end {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 36px);
+  font-size: 14px;
+  color: var(--muted);
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+.end span {
+  color: var(--paper);
+  margin-right: auto;
+  font-weight: 600;
+}
+.blueprint {
+  background: var(--panel);
+  position: relative;
+  isolation: isolate;
+}
+@media (max-width: 720px) {
+  .end {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.portfolio-header,
+.portfolio-header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.portfolio-header {
+  min-height: 90px;
+  font-size: 16px;
+}
+.portfolio-header > a {
+  font-size: 18px;
+  font-weight: 630;
+}
+.portfolio-header nav {
+  gap: clamp(22px, 3.4vw, 64px);
+}
+.portfolio-header a {
+  padding-block: 12px;
+}
+.portfolio-header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 799px) {
+  :root {
+    --measure: 89%;
+  }
+  .portfolio-header {
+    min-height: 72px;
+    font-size: 15px;
+  }
+  .portfolio-header > a {
+    font-size: 15px;
+  }
+  .portfolio-header nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 599px) {
+  .portfolio-header {
+    display: block;
+    padding-top: 20px;
+  }
+  .portfolio-header > a {
+    display: block;
+    font-size: 17px;
+    padding: 0;
+  }
+}

@@ -1,0 +1,196 @@
+---
+title: J65 Graphite
+description: I designed the ARC arm from scratch. The next challenge was doubling the shoulder reduction without changing the hubs.
+ownership:
+  - Designed the entire ARC Engineer Arm from scratch, including its linkage and four-bar gripper.
+image: '../../assets/images/projects/j65/arm.png'
+tags: ['CAD', 'Hardware', 'Python', 'Robotics']
+technologies: [SolidCraft, Python, Fusion, 3D printing]
+sortOrder: -1
+status: In development
+caseStudy:
+  model: j65/arm
+  modelTitle: ARC arm
+  camera: { wideDistance: 88 }
+  pairs:
+    - [j65/gripper, j65/disc]
+    - [j65/rollers, j65/cover]
+    - [j65/arm, j65/shoulder]
+  subtitle: ARC Engineer Arm
+  caption: The ARC arm and a separate J65 drive prototype.
+  alt: Integrated arm in its stowed position with the gripper above the twin shoulder drives
+  photos:
+    - image: '../../assets/images/projects/j65/arm-bench.jpg'
+      alt: Pink ARC linkage raised above the workbench with a white drive in the foreground
+    - image: '../../assets/images/projects/j65/drive-front.jpg'
+      alt: &driveAlt White ribs around the purple center of a handheld J65 prototype
+featured:
+  order: 1
+  image: '../../assets/images/projects/j65/drive-front.jpg'
+  alt: *driveAlt
+  outcome: I designed the ARC arm from scratch. Its J65 shoulder design doubles the reduction from 30:1 to 60:1 without changing the hubs.
+figures:
+  - title: J65 shoulder assembly
+    model: j65/shoulder
+    camera: { angles: [72, 70], wideDistance: 92 }
+    poster: { width: 136, top: 44 }
+    step: 16
+    image: '../../assets/images/projects/j65/shoulder.png'
+    alt: Two opposed cylindrical J65 drives, with their gold mounting frames, sleeves and screws separated along the shoulder axis
+    caption: Six sleeves per side locate the frame hardware. The motors face out so the linkage can move between the drives.
+  - title: Cycloidal disc
+    model: j65/disc
+    poster: { width: 94, top: 48 }
+    step: 9
+    image: '../../assets/images/projects/j65/disc.png'
+    alt: The lobed disc and roller bridge above the open pin housing
+    caption: The disc and roller bridge go in before the track pins. That sequence leaves the disc free to shift sideways as the eccentric engages.
+  - title: Parallel gripper
+    model: j65/gripper
+    poster: { width: 115 }
+    step: 41
+    image: '../../assets/images/projects/j65/gripper.png'
+    alt: The two jaws and contact pads align with the fork linkage at the wrist
+    caption: The final mechanical step pairs the jaws with their fork tips and lower ties. Parallel contact and freedom from binding still need a hands-on check.
+  - title: Output rollers
+    model: j65/rollers
+    step: 7
+    image: '../../assets/images/projects/j65/rollers.png'
+    alt: Six output roller stacks with bearings and spacers above the carrier
+    caption: Each spacer contacts the inner bearing ring. The outer rings need to turn freely before the disc goes in.
+  - title: Keyed cover
+    model: j65/cover
+    step: 15
+    image: '../../assets/images/projects/j65/cover.png'
+    alt: The keyed front cover above the output carrier and pin housing
+    caption: The keyed cover aligns the housing before the shoulder frame holds the stack together. A gap here is a reason to recheck the fit.
+evidence:
+  - label: J65 Graphite
+    detail: Integrated model, drive revisions and verification scripts
+    url: https://github.com/RyanHailey21/J65-Graphite
+  - label: ARC Engineer Arm
+    detail: My original arm design, task geometry and Fusion variants
+    url: https://github.com/RyanHailey21/arc-engineer-arm
+  - label: Print and fit log
+    detail: Print history, bearing measurements and fit observations
+    url: https://github.com/RyanHailey21/J65-Graphite/blob/main/Print/STATUS.md
+  - label: ARC-07 assembly guide
+    guide: true
+    detail: Illustrated v2 guide, parts by step and hardware totals
+    url: https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2
+---
+
+import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
+import InlineModel from '../../components/InlineModel.astro';
+import { home } from '../../lib/profile';
+import { Image } from 'astro:assets';
+import disc from '../../assets/images/projects/j65/disc.png';
+import arm from '../../assets/images/projects/j65/arm.png';
+import pins from '../../assets/images/projects/j65/pin-ring.jpg';
+import bearing from '../../assets/images/projects/j65/bearing.jpg';
+import parts from '../../assets/images/projects/j65/printed-parts.jpg';
+import motor from '../../assets/images/projects/j65/drive-motor.jpg';
+
+## Designing the ARC arm
+
+<div class="arm-detail">
+  <div>
+    <p>I designed the entire ARC Engineer Arm from scratch in Fusion to handle a ring and a pipe in competition. The four-bar gripper keeps the jaws parallel as they close. One base joint turns the upper arm. The other drives the crank that positions the forearm.</p>
+    <p>The J65 design replaces the earlier 30:1 drives with two opposed 60:1 units. A <strong>17.2 mm hex socket</strong> in each output carrier accepts either original 17 mm hub. That connection let the drive internals change while the linkage stayed the same.</p>
+  </div>
+  <figure class="blueprint arm-model">
+    <InlineModel model={frontmatter.caseStudy.model} camera={frontmatter.caseStudy.camera} title={frontmatter.caseStudy.modelTitle}>
+      <Image src={arm} widths={[800,1300,1800]} sizes="(max-width: 839px) 155vw, 800px" alt={frontmatter.caseStudy.alt} />
+    </InlineModel>
+    <figcaption class="label">CAD · Rev M</figcaption>
+  </figure>
+</div>
+
+<PhotoPlaceholder subject="Full printed ARC arm with both shoulder drives installed" />
+
+## Prototypes in motion
+
+These bench clips show the arm and an open gearbox separately. The load capacity and the fit of both J65 drives on the arm still need physical verification.
+
+<div class="motion">
+  {[
+    ['linkage', 'Arm linkage', 'The upper arm swings forward and back as the forearm rises and lowers.'],
+    ['gripper', 'Arm with gripper', 'The arm reaches across the bench with the red gripper mounted at the wrist.'],
+    ['gearbox', 'Open gearbox', 'The center turns and the disc moves against the ring of pins.'],
+  ].map(([file, title, description]) => (
+    <figure>
+      <video controls muted playsinline preload="none" width="864" height="864"
+        aria-label={title} aria-describedby={'motion-' + file}
+        poster={home + 'videos/j65/' + file + '.jpg'} src={home + 'videos/j65/' + file + '.mp4'} />
+      <figcaption id={'motion-' + file}><strong>{title}</strong>{description}</figcaption>
+    </figure>
+  ))}
+</div>
+
+## What changed inside the drive
+
+A 60-lobe disc runs inside a ring of 61 pins. The motor turns an eccentric that moves the disc around the ring. Each turn moves the disc back by one lobe, giving a 60:1 reduction. Six rollers transfer that slower rotation to the output carrier.
+
+In the open CAD view, watch the mark on the blue eccentric. The disc’s center follows it in a 0.6 mm orbit while the rollers turn the other way. The cover and output face are hidden to show the mechanism.
+
+<div class="drive-detail">
+  <figure class="blueprint">
+    <InlineModel model="j65/cycle" title="J65 open drive" camera={{ angles: [22, 26] }} animation="drive">
+      <Image src={disc} widths={[680,1100,1600]} sizes="(max-width: 839px) 90vw, 500px" alt="Exploded CAD view of the lobed disc and output rollers above the gray pin housing" />
+    </InlineModel>
+    <figcaption class="label">Rev M · 60:1</figcaption>
+  </figure>
+  <figure class="bench-photo">
+    <Image src={pins} widths={[480,800,1050]} sizes="(max-width: 839px) 90vw, 515px" alt="Metal pins standing around the inner wall of a white printed housing" />
+    <figcaption>The open housing shows the ring of pins that the disc rolls against.</figcaption>
+  </figure>
+</div>
+
+<div class="revisions">
+  <div><strong>Rev K</strong><h3>Starting point</h3><p>The model used 22 printed pieces and 113 hardware pieces per drive. Its housing and keyed cover carried forward.</p></div>
+  <div><strong>Rev L → M</strong><h3>Arm baseline</h3><p>Removing one part and four screws brought the counts to 21 and 109. Rev M retains the 60:1 drive and adds six loose sleeves per shoulder frame.</p></div>
+  <div><strong>Rev S</strong><h3>Separate prototype</h3><p>The compact 32:1 variant uses direct output pins and three 6805ZZ bearings. Its output mount and firmware scaling differ from the integrated arm.</p></div>
+</div>
+
+## A bearing that didn’t match its label
+
+<div class="bearing-detail">
+  <figure class="bench-photo">
+    <Image src={bearing} widths={[480,800,1050]} sizes="(max-width: 839px) 90vw, 510px" alt="Exposed silver bearing between a black plate and the white drive housing" />
+    <figcaption>The bearing sits below the black plate. The gap at the output face isn’t visible from this angle.</figcaption>
+  </figure>
+  <div>
+    <p>A PLA sleeve seated snugly on the outside of the cover. Once installed, it left a gap at the bearing face and the output sat off-center. The gap was visible, but its size wasn’t measured.</p>
+    <div class="measurements">
+      <div><span>Package dimensions</span><strong>30 × 42 × 7 mm</strong></div>
+      <div><span>Measured, approximate</span><strong>25 × 37.2 × 7 mm</strong></div>
+    </div>
+  </div>
+</div>
+
+The smaller bore and outside diameter pointed to a 6805 bearing. The bare bearing slid onto the output carrier. That observation ruled out the original adapter combination for this bearing and prompted new spacer and sleeve prints. The log confirms the prints started. The replacement fit still needs a check.
+
+<PhotoPlaceholder subject="Bearing, printed sleeve and the gap at the output face" />
+
+## From CAD to the bench
+
+My original Fusion model defines the arm geometry. In the J65 model, SolidCraft links two instances of the actuator into the arm. The AI-assisted workflow uses Python scripts to rebuild the assembly, replay saved positions and prepare print packages. The scripts make it possible to repeat the same checks after a design change.
+
+<div class="parts-detail">
+  <figure class="bench-photo">
+    <Image src={parts} widths={[480,800,1100,1400]} sizes="(max-width: 839px) 90vw, 620px" alt="White printed discs, housings and links arranged on a workbench" />
+    <figcaption>Printed housings, discs and links laid out before assembly.</figcaption>
+  </figure>
+  <figure class="bench-photo">
+    <Image src={motor} widths={[480,800,1050]} sizes="(max-width: 839px) 90vw, 400px" alt="Red motor windings and three wires visible at the rear of the purple and white drive" />
+    <figcaption>Motor windings visible through the back of the housing.</figcaption>
+  </figure>
+</div>
+
+The published ARC-07 guide breaks assembly into **41 mechanical steps**. Each step identifies the parts to add, how they fit and what to check before continuing. The parts list accounts for both drives, so the builder can work through one shoulder at a time.
+
+## What’s been checked
+
+- **Digital assembly** — The review covers 14 sampled arm poses and 41 actuator positions. Clearance between samples still needs verification.
+- **Physical fit** — The print log records an off-center output and a bare-bearing fit on the carrier. These checks cover individual interfaces.
+- **Open tests** — Chassis clearance, retention, frame stiffness and the updated control scale remain open. The continuous target of 5 N·m at 5 rpm and the separate holding test both need physical verification.

@@ -2,23 +2,68 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
-import FeaturedCarousel from '../components/FeaturedCarousel.astro';
+import Icon from '../components/Icon.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
 import { getCollection } from 'astro:content';
+import { projects } from '../lib/profile';
 
-const projectPosts = (await getCollection('projects'))
-  .sort((a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99));
-
-const projects = projectPosts.map((post: any) => ({
-  title: post.data.title,
-  description: post.data.description,
-  image: post.data.image,
-  tags: post.data.tags,
-  slug: post.id,
-}));
+const selected = (await getCollection('projects', ({ data }) => !!data.featured)).sort(
+  (a, b) => a.data.featured!.order - b.data.featured!.order,
+);
+if (!selected.length) throw new Error('Select at least one featured project for the homepage.');
 ---
 
-<Layout>
-  <Hero />
-  <FeaturedCarousel projects={projects} />
-  <About />
+<Layout image={selected[0].data.image}>
+  <main>
+    <Hero data={selected[0].data} slug={selected[0].id} />
+    <section class="wrap work" id="work">
+      <div class="row">
+        <h2 class="heading">Selected work</h2>
+        <a class="action" href={projects}>
+          All projects <Icon name="right" />
+        </a>
+      </div>
+      <div class="selections">
+        {selected.map((entry, index) => (
+          <FeaturedProject entry={entry} lead={index === 0} />
+        ))}
+      </div>
+    </section>
+    <About />
+  </main>
 </Layout>
+<style>
+  .work {
+    padding: clamp(32px, 3.7vw, 60px) 0 clamp(56px, 6vw, 96px);
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .row a {
+    color: var(--gold);
+  }
+  .row a:hover {
+    color: var(--paper);
+  }
+  .selections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+  @media (max-width: 800px) {
+    .selections {
+      grid-template-columns: 1fr;
+    }
+    .row a {
+      font-size: 14px;
+      gap: 6px;
+    }
+    .row h2 {
+      font-size: 28px;
+    }
+  }
+</style>

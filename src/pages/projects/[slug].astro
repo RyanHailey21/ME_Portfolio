@@ -1,12 +1,13 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import CaseStudy from '../../layouts/CaseStudy.astro';
 
-export async function getStaticPaths(){
+export async function getStaticPaths() {
   const projectEntries = await getCollection('projects');
   return projectEntries.map((entry) => ({
-    params: {slug: entry.id},
-    props: {entry}
+    params: { slug: entry.id },
+    props: { entry }
   }));
 }
 
@@ -14,9 +15,10 @@ interface Props {
   entry: CollectionEntry<'projects'>;
 }
 
-const {entry} = Astro.props;
-const {Content} = await render(entry);
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const Page = entry.data.caseStudy ? CaseStudy : ProjectLayout;
 ---
-<ProjectLayout frontmatter={entry.data}>
-  <Content/>
-</ProjectLayout>
+<Page frontmatter={entry.data} headings={headings}>
+  <Content />
+</Page>

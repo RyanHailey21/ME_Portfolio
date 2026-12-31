@@ -2,112 +2,63 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { person } from '../lib/profile';
 
-const allTags = ['CAD', 'Code', 'FEA', 'Matlab', 'Python', 'C', 'C++', 'JavaScript', 'Miscellaneous'];
-
-interface Project {
-  title: string;
-  description: string;
-  image: ImageMetadata;
-  tags: string[];
-  slug: string;
-}
-
-const projectPosts = (await getCollection('projects'))
-  .sort((a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99));
-
-const projects: Project[] = projectPosts.map((post: any) => ({
-  title: post.data.title,
-  description: post.data.description,
-  image: post.data.image,
-  tags: post.data.tags,
-  slug: post.id,
-}));
+const projects = (await getCollection('projects')).sort(
+  (a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99),
+);
+const tags = [...new Set(projects.flatMap(({ data }) => data.tags))].sort();
 ---
 
-<Layout title="Projects | Ryan Hailey">
-  <main class="max-w-6xl mx-auto px-6 py-16">
-
-    <!-- Header -->
-    <div class="mb-12">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="block w-8 h-px bg-brass flex-shrink-0"></span>
-        <span class="font-mono text-xs text-brass tracking-[0.2em] uppercase">Work</span>
-      </div>
-      <h1 class="font-display text-5xl md:text-6xl font-light text-chalk">Projects</h1>
-    </div>
-
-    <!-- Tag filters -->
-    <div class="mb-10">
-      <div class="flex flex-wrap gap-2" id="tagFilters">
-        {allTags.map((tag) => (
-          <button
-            class="px-3 py-1.5 font-mono text-xs tracking-wider border border-ink-line text-chalk-muted rounded hover:border-chalk-muted hover:text-chalk transition-colors duration-150"
-            data-tag={tag}
-          >
+<Layout title={'Projects | ' + person.name}>
+  <main class="wrap archive">
+    <h1 class="heading mb-8">Projects</h1>
+    <fieldset hidden class="mb-10">
+      <legend class="sr-only">Show projects matching any selected topic</legend>
+      <div class="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <label class="cursor-pointer rounded-full border border-ink-line px-4 py-2.5 text-sm text-chalk-secondary hover:border-chalk-secondary has-checked:border-brass has-checked:text-brass has-focus-visible:outline-2 has-focus-visible:outline-brass">
+            <input type="checkbox" class="sr-only" value={tag} />
             {tag}
-          </button>
+          </label>
         ))}
       </div>
-    </div>
-
-    <!-- Projects grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projectsGrid">
-      {projects.map((project: Project) => (
-        <ProjectCard
-          title={project.title}
-          description={project.description}
-          image={project.image}
-          tags={project.tags}
-          slug={project.slug}
-        />
+    </fieldset>
+    <p class="sr-only" role="status"></p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-(--grid-gap)">
+      {projects.map(({ id, data }) => (
+        <ProjectCard {...data} slug={id} isIllustration={!!data.figures} />
       ))}
     </div>
-
-    <!-- Empty state (hidden by default) -->
-    <div id="emptyState" class="hidden py-20 text-center">
-      <p class="font-mono text-sm text-chalk-muted">No projects match the selected filters.</p>
-    </div>
-
   </main>
 </Layout>
 
 <script>
-  const tagButtons = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
-  const projectCards = document.querySelectorAll<HTMLElement>('article');
-  const emptyState = document.getElementById('emptyState');
-  const activeFilters = new Set<string>();
-
-  tagButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const tag = button.getAttribute('data-tag')!;
-
-      if (activeFilters.has(tag)) {
-        activeFilters.delete(tag);
-        button.classList.remove('border-brass', 'text-brass');
-        button.classList.add('border-ink-line', 'text-chalk-muted');
-      } else {
-        activeFilters.add(tag);
-        button.classList.add('border-brass', 'text-brass');
-        button.classList.remove('border-ink-line', 'text-chalk-muted');
-      }
-
-      filterProjects();
-    });
-  });
-
+  const filters = document.querySelector('fieldset')!;
+  const cards = document.querySelectorAll<HTMLElement>('[data-tags]');
+  filters.hidden = false;
   function filterProjects() {
-    let visible = 0;
-    projectCards.forEach(card => {
-      const tagSpans = Array.from(card.querySelectorAll('span[class*="font-mono"]'));
-      const cardTags = tagSpans.map(span => span.textContent?.trim() ?? '');
-      const shouldShow = activeFilters.size === 0 || cardTags.some(tag => activeFilters.has(tag));
-      const wrapper = card.parentElement;
-      if (wrapper) {
-        wrapper.style.display = shouldShow ? 'block' : 'none';
-        if (shouldShow) visible++;
-      }
-    });
-    if (emptyState) emptyState.style.display = visible === 0 ? 'block' : 'none';
+    const selected = [...filters.querySelectorAll<HTMLInputElement>(':checked')].map(
+      (el) => el.value,
+    );
+    let count = 0;
+    for (const card of cards) {
+      const tags: string[] = JSON.parse(card.dataset.tags!);
+      card.hidden = selected.length > 0 && !selected.some((tag) => tags.includes(tag));
+      if (!card.hidden) count++;
+    }
+    document.querySelector('[role="status"]')!.textContent =
+      count + (count === 1 ? ' project' : ' projects');
   }
+  filters.addEventListener('change', filterProjects);
+  window.addEventListener('pageshow', filterProjects);
 </script>
+
+<style>
+  .archive {
+    padding-block: var(--section-gap);
+  }
+  label {
+    line-height: 1.5;
+  }
+</style>

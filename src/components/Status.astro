@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  status: CollectionEntry<'projects'>['data']['status'];
+}
+const { status } = Astro.props;
+---
+
+{status && (
+  <span class="status" data-state={status}>
+    {status}
+  </span>
+)}
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 12px/1.4 var(--mono);
+    color: var(--paper);
+  }
+  .status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .status[data-state='Completed']::before {
+    background: var(--success);
+  }
+</style>

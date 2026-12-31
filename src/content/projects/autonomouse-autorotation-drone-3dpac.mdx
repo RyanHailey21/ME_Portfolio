@@ -2,11 +2,19 @@
 title: 'Autorotation Recovery Drone'
 description: "Quadcopter that free-falls under an optimized autorotation rotor after an 8-second powered climb to 60 ft. Won 1st place, Rotary Wing category, UT Arlington's 3D-Printed Aircraft Competition."
 image: '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/first-place-certificate.jpg'
+imageAlt: First-place certificate for the rotary wing competition
 tags: ['Code', 'Research', 'Hardware', 'CAD', 'Python', 'C++']
-technologies: ['AeroSandbox', 'NeuralFoil', 'CasADi', 'IPOPT', 'OnShape', 'ESP32-S3', 'BetaFPV F4 Flight Controller', 'Betaflight', 'MSP Protocol', 'Kalman Filter', 'Bluetooth LE', 'PLA', 'ASA Aero']
+technologies: ['AeroSandbox', 'NeuralFoil', 'CasADi', 'IPOPT', 'Onshape', 'ESP32-S3', 'BetaFPV F4 Flight Controller', 'Betaflight', 'MSP Protocol', 'Kalman Filter', 'Bluetooth LE', 'PLA', 'ASA Aero']
 sortOrder: 0
+status: Completed
+featured:
+  order: 2
+  outcome: I led rotor optimization and flight controls. Our team won first place in UT Arlington’s Rotary Wing category.
+  image: '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/cad-model.jpg'
+  alt: CAD model of the drone with three orange autorotation blades above the quadcopter
 githubUrl: 'https://github.com/RyanHailey21/esp32_drone'
 videoUrl: '/videos/autorotation-drone-flight-test.mov'
+videoLabel: Outdoor flight test of the autorotation recovery drone
 role: 'Aerodynamics Optimization and Flight Controls Lead'
 startDate: '2026-01'
 endDate: '2026-05'
@@ -16,7 +24,7 @@ ownership:
   - Parametric blade-generation pipeline
 ---
 
-import {Image} from 'astro:assets';
+import { Image } from 'astro:assets';
 import CadModel from '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/cad-model.jpg';
 import BladePrint from '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/autorotation-blade-print.jpg';
 import BladeProfile from '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/blade-airfoil-profile.jpg';
@@ -26,7 +34,7 @@ import ElectronicsStack from '../../assets/images/projects/autonomouse-autorotat
 import StuckInTree from '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/drone-stuck-in-tree.jpg';
 import TeamFullGroup from '../../assets/images/projects/autonomouse-autorotation-drone-3dpac/team-full-group.jpg';
 
-export const baseUrl = import.meta.env.BASE_URL;
+import { home } from '../../lib/profile';
 
 ## Overview
 
@@ -36,7 +44,7 @@ This capstone project built a quadcopter for UT Arlington's 3D-Printed Aircraft 
 
 Fall time is entirely a function of the autorotation rotor's geometry, so before building anything we framed it as a numerical optimization problem. Using **AeroSandbox** and **NeuralFoil** to evaluate 2D NACA airfoil sections, we solved a nonlinear program in **CasADi** with the **IPOPT** solver, simulating the coupled fall/autorotation dynamics and maximizing time-to-ground. The optimizer searched over rotor radius, root and tip chord, blade twist, collective pitch, and the NACA 4-digit profile itself, all simultaneously rather than tuning each parameter by hand.
 
-<Image src={CadModel} alt="OnShape CAD render of the full drone assembly with autorotation rotor blades" style="max-width: 800px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={CadModel} alt="OnShape CAD render of the full drone assembly with autorotation rotor blades" layout="constrained" />
 
 Once the optimizer converged on a blade geometry, we modeled the rotor and its one-way-bearing hub mount in **OnShape** and built out the full airframe assembly around it.
 
@@ -44,45 +52,47 @@ Once the optimizer converged on a blade geometry, we modeled the rotor and its o
 
 The rotor blades were the hardest part to manufacture. ASA aero is a foaming filament, and getting a clean airfoil cross-section out of it meant slicing with internal ribs in vase mode rather than solid infill. The bigger constraint was that the print could never pause the tool tip mid-layer: ASA aero's foaming action backdrives filament out of the nozzle during any stationary dwell, which floods the layer with stringing and ruins the print. Getting a travel-move-free toolpath through the slicer took several failed prints before it held together.
 
-<Image src={PrinterBed} alt="3D printer bed with the drone frame and rotor hub mid-print" style="max-width: 700px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={PrinterBed} alt="3D printer bed with the drone frame and rotor hub mid-print" layout="constrained" />
 
-<Image src={BladePrint} alt="Completed ASA aero autorotation blade showing internal vase-mode rib structure" style="max-width: 500px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={BladePrint} alt="Completed ASA aero autorotation blade showing internal vase-mode rib structure" layout="constrained" />
 
-<Image src={BladeProfile} alt="Side profile of a printed rotor blade showing the optimized NACA airfoil section" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={BladeProfile} alt="Side profile of a printed rotor blade showing the optimized NACA airfoil section" layout="constrained" />
 
 Before it ever went on the airframe, we hand-spun the finished rotor outdoors to check balance and autorotation behavior in real wind.
 
-<video controls class="rounded border border-ink-line" style="max-width: 420px; width: 100%; margin: 2rem 0;">
-  <source src={`${baseUrl}/videos/autorotation-blade-spin-test.mov`} type="video/mp4" />
+<video controls preload="none" playsinline aria-label="Outdoor rotor spin test by hand"
+  poster={home + 'videos/autorotation-blade-spin-test.mov.jpg'}>
+  <source src={`${home}videos/autorotation-blade-spin-test.mov`} type="video/mp4" />
 </video>
 
 ## Airframe Iteration
 
 The body, arms, and rotor mount were printed in PLA. The first build used 60 mm arms with 3-inch driven propellers, and an early test flight showed the airframe didn't have enough yaw control authority: the drone spun uncontrollably on the way up, driven by reaction torque from the large autorotation rotor sitting on its one-way bearing on top of the body. Extending the arms to 85 mm and moving up to 4-inch propellers gave the driven motors enough yaw moment arm to cancel that torque, and the spin-up problem disappeared.
 
-<Image src={FrameArms} alt="3D printed PLA quadcopter frame arms" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={FrameArms} alt="3D printed PLA quadcopter frame arms" layout="constrained" />
 
 ## Avionics and Autonomy
 
 Flight came from a **BetaFPV F4** flight controller (2-3S) running **Betaflight** for low-level stabilization, powered by a 450 mAh 3S battery driving four 3500KV motors. An **ESP32-S3** rode alongside it, connected over the **MSP** protocol to read barometer, IMU, and vario data directly from the flight controller.
 
-<Image src={ElectronicsStack} alt="BetaFPV F4 flight controller stack with ESP32-S3 companion board wired in" style="max-width: 550px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={ElectronicsStack} alt="BetaFPV F4 flight controller stack with ESP32-S3 companion board wired in" layout="constrained" />
 
 The ESP32 exposed a **Bluetooth LE** interface for starting the mission and calibrating altitude controller gains from a phone, with no need to reflash firmware between test flights. Onboard, it fused the flight controller's barometer, IMU, and vario data through a **Kalman filter** to get a clean altitude and vertical-speed estimate, then closed the loop with a cascaded controller that took over from an open-loop sprint phase once the vehicle passed 50 ft, precisely regulating the climb to the 60 ft ceiling. In the final seconds before the 8-second power cutoff, the ESP32 commanded a hard yaw input in the correct autorotation direction to pre-spin the rotor, so it was already turning at cutoff instead of spinning up from rest.
 
 Before flying outdoors, we tuned the cascaded altitude controller's gains indoors in a netted low-altitude test cage, watching the ESP32's telemetry stream live on a laptop while adjusting parameters over Bluetooth between hops.
 
-<video controls class="rounded border border-ink-line" style="max-width: 420px; width: 100%; margin: 2rem 0;">
-  <source src={`${baseUrl}/videos/cascaded-controller-tuning.mov`} type="video/mp4" />
+<video controls preload="none" playsinline aria-label="Altitude controller tuning in the indoor test cage"
+  poster={home + 'videos/cascaded-controller-tuning.mov.jpg'}>
+  <source src={`${home}videos/cascaded-controller-tuning.mov`} type="video/mp4" />
 </video>
 
 Field testing was not without incident. On one test flight the drone drifted off course during the climb and got stuck at the top of a tree, leaving the whole team standing underneath trying to figure out how to get it down.
 
-<Image src={StuckInTree} alt="Team looking up at a tree after the drone got stuck at the top during a test flight" style="max-width: 600px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={StuckInTree} alt="Team looking up at a tree after the drone got stuck at the top during a test flight" layout="constrained" />
 
 ## Results
 
-<Image src={TeamFullGroup} alt="Full team on the track holding the completed autorotation rotor assembly" style="max-width: 700px; width: 100%; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 24px #0002;" />
+<Image src={TeamFullGroup} alt="Full team on the track holding the completed autorotation rotor assembly" layout="constrained" />
 
 **First place, Rotary Wing category**, UT Arlington's 3D-Printed Aircraft Competition.
 
