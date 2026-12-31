@@ -24,7 +24,15 @@ pnpm-debug.log*
 
 # local validation artifacts
 tmp/
-resume/rendercv_output/
+/career.yaml
+/career.yml
+/resume/
+/private/
+**/rendercv_output/
+.claude/settings.local.json
+*.pdf
+/public/resume/*
+!/public/resume/Ryan_Hailey_CV.pdf
 
 # local project instructions, not for public repo
 CLAUDE.md

@@ -20,7 +20,6 @@ const projectCollection = defineCollection({
     startDate: z.string().optional(),
     endDate: z.string().optional(),
     ownership: z.array(z.string()).optional(),
-    resumeHighlights: z.array(z.string()).optional(),
   }),
 });
 
