@@ -17,7 +17,7 @@ with fresh checkouts to avoid reintroducing the old history. Keep local work sep
   Article and assembly layouts reference the shared variables. See [design and media notes](portfolio-review.md).
 - The four older clips use H.264 with native controls and posters. Check playback on physical mobile devices
   when changing encoding. Keep model-viewer lazy-loaded. Its bundle still triggers a Vite size warning.
-- Two ARC photo slots remain labeled until the exact assembly and bearing fit can be shown.
+- The ARC bench videos show separate prototypes. Identify the hardware revision before using a clip as evidence for a specific assembly.
 
 ## Agent setup
 

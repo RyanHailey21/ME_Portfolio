@@ -61,6 +61,13 @@ const projectCollection = defineCollection({
             modelTitle: z.string().min(1).optional(),
             camera: camera.optional(),
             pairs: z.array(z.tuple([modelKey, modelKey])).min(1).optional(),
+            details: z.array(z.object({
+              model: modelKey,
+              title: z.string().min(1),
+              image: image(),
+              alt: z.string().min(1),
+              camera: camera.optional(),
+            })).optional(),
             caption: z.string(),
             alt: z.string(),
             photos: z
@@ -93,7 +100,11 @@ const projectCollection = defineCollection({
         ownership: z.array(z.string()).optional(),
       })
       .superRefine((project, ctx) => {
-        const models = new Set([project.caseStudy?.model, ...(project.figures ?? []).map((f) => f.model)]);
+        const models = new Set([
+          project.caseStudy?.model,
+          ...(project.caseStudy?.details ?? []).map((f) => f.model),
+          ...(project.figures ?? []).map((f) => f.model),
+        ]);
         project.caseStudy?.pairs?.forEach(([left, right], index) => {
           if (left === right || !models.has(left) || !models.has(right)) {
             ctx.addIssue({

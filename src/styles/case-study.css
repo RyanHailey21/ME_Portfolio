@@ -18,10 +18,7 @@
 .arm-model img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  scale: 1.72;
-  translate: 0 -5%;
-  filter: brightness(1.45) drop-shadow(0 12px 10px #0004);
+  object-fit: contain;
 }
 .arm-model figcaption {
   position: absolute;
@@ -57,12 +54,9 @@
   object-fit: cover;
 }
 .bench-pair img {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
+  object-position: center 36%;
   scale: 1.25;
-  transform-origin: 62% 20%;
-}
-.bench-pair > div:nth-child(2) img {
-  transform-origin: 20% 34%;
 }
 .bench-pair figcaption,
 .bench-photo figcaption {
@@ -149,49 +143,6 @@
 .case-body li::marker {
   color: var(--gold);
 }
-.revisions,
-.measurements {
-  display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--line);
-  font-size: 16px;
-  line-height: 1.6;
-}
-.revisions {
-  margin-top: 36px;
-}
-.revisions > div,
-.measurements > div {
-  padding: 28px;
-  background: var(--panel);
-}
-.revisions strong,
-.measurements span {
-  color: var(--gold);
-  font: 13px var(--mono);
-}
-.revisions h3 {
-  font-size: 21px;
-  letter-spacing: -0.02em;
-  margin: 10px 0;
-}
-.measurements {
-  grid-template-columns: 1fr;
-  margin-top: 24px;
-}
-.measurements > div {
-  padding: 14px 22px;
-}
-.measurements strong {
-  display: block;
-  font-size: clamp(20px, 2vw, 28px);
-  letter-spacing: -0.02em;
-  margin-top: 6px;
-}
 .guide-section {
   border-top: 1px solid var(--line);
   padding-block: 68px;
@@ -231,7 +182,6 @@
 }
 @media (max-width: 839px) {
   .motion,
-  .revisions,
   .guide-section,
   .sources {
     grid-template-columns: 1fr;
@@ -253,19 +203,15 @@
   .arm-model figcaption {
     font-size: 10px;
   }
-  .measurements > div {
-    padding: 14px 20px;
-  }
 }
 
-:is(.arm-detail, .drive-detail, .bearing-detail, .parts-detail) {
+:is(.arm-detail, .drive-detail, .parts-detail) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 2.2vw, 32px);
   margin: 34px auto;
 }
-.arm-detail,
-.bearing-detail {
+.arm-detail {
   align-items: center;
   gap: clamp(28px, 4vw, 60px);
 }
@@ -294,7 +240,6 @@
   aspect-ratio: 4 / 3;
   object-position: center 38%;
 }
-.bearing-detail img,
 .parts-detail img {
   aspect-ratio: 1;
 }
@@ -305,7 +250,7 @@
   aspect-ratio: 3 / 2;
 }
 @media (max-width: 839px) {
-  :is(.arm-detail, .drive-detail, .bearing-detail, .parts-detail) {
+  :is(.arm-detail, .drive-detail, .parts-detail) {
     max-width: 620px;
     grid-template-columns: 1fr;
     gap: 24px;

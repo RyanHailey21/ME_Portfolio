@@ -1,34 +1,49 @@
 ---
 title: ARC Robot Arm
-description: The challenge was to pick up a ring and a pipe with the same gripper. A four-bar linkage keeps the jaws parallel as they close.
+description: The arm has to pick up a ring and a pipe with the same gripper. Two servos at the shoulder control the lift and reach.
 ownership:
   - Mechanical design of the ARC arm, including the linkage, four-bar gripper and shoulder drives.
-image: '../../assets/images/projects/j65/arm.png'
+image: '../../assets/images/projects/j65/arc-planetary.png'
 tags: ['CAD', 'Hardware', 'Python', 'Robotics']
 technologies: [SolidCraft, Python, Fusion, Codex, Claude Code, 3D printing]
 sortOrder: -1
 status: In development
 caseStudy:
-  model: j65/arm
-  modelTitle: ARC arm
-  camera: { wideDistance: 88 }
+  model: j65/arc-planetary
+  modelTitle: ARC-07 Planetary arm
+  camera: { angles: [22, 68], wideDistance: 84 }
   pairs:
-    - [j65/gripper, j65/disc]
-    - [j65/arm, j65/shoulder]
-    - [j65/rollers, j65/cover]
-  subtitle: Competition robotics
-  caption: The ARC arm and a separate shoulder drive prototype.
-  alt: Integrated arm in its stowed position with the gripper above the twin shoulder drives
+    - [j65/arc-claw, j65/arc-reducer]
+    - [j65/arc-planetary, j65/arc-base]
+  details:
+    - model: j65/arc-claw
+      title: Parallel gripper
+      camera: { angles: [53, 58] }
+      image: '../../assets/images/projects/j65/arc-claw.png'
+      alt: Four-bar linkage and two padded jaws on the gripper
+    - model: j65/arc-reducer
+      title: Planetary reducer
+      camera: { angles: [127, 56] }
+      image: '../../assets/images/projects/j65/arc-reducer.png'
+      alt: Exploded servo, ring gear, six planet gears and output disc
+    - model: j65/arc-base
+      title: Shoulder base
+      camera: { angles: [35, 63] }
+      image: '../../assets/images/projects/j65/arc-base.png'
+      alt: Two servo mounts facing each other across the slotted base
+  subtitle: ARC-07 Planetary
+  caption: The printed planetary gearbox on its servo. The square socket on the output face connects to the arm.
+  alt: The folded arm with the gripper above two planetary drives on the base
   photos:
-    - image: '../../assets/images/projects/j65/arm-bench.jpg'
-      alt: Pink ARC linkage raised above the workbench with a white drive in the foreground
-    - image: '../../assets/images/projects/j65/drive-front.jpg'
-      alt: &driveAlt White ribs around the purple center of a handheld gearbox prototype
+    - image: '../../assets/images/projects/j65/planetary-side.jpg'
+      alt: Side view of the white planetary gearbox mounted to a black servo
+    - image: '../../assets/images/projects/j65/planetary-front.jpg'
+      alt: Front view of the printed gearbox with six screws around the black square output socket
 featured:
   order: 1
-  image: '../../assets/images/projects/j65/drive-front.jpg'
-  alt: *driveAlt
-  outcome: I’m refining the arm’s linkage, gripper and shoulder drives in SolidCraft. Printed prototypes let me check how the parts fit and move together.
+  image: '../../assets/images/projects/j65/arm-bench.jpg'
+  alt: Pink ARC linkage raised above the workbench with a white drive in the foreground
+  outcome: I’m building a competition arm that can pick up a ring and a pipe. I use SolidCraft to check how the linkage moves, then print the parts and try them on the bench.
 figures:
   - title: Shoulder assembly
     model: j65/shoulder
@@ -65,18 +80,18 @@ figures:
     alt: The keyed front cover above the output carrier and pin housing
     caption: The keyed cover aligns the housing before the shoulder frame holds the stack together. A gap here is a reason to recheck the fit.
 evidence:
-  - label: Arm and gearbox CAD
-    detail: Integrated model, drive revisions and verification scripts
+  - label: Cycloidal drive and arm CAD
+    detail: Earlier shoulder design, drive revisions and verification scripts
     url: https://github.com/RyanHailey21/J65-Graphite
   - label: ARC Engineer Arm
     detail: Task geometry, linkage design and Fusion variants
     url: https://github.com/RyanHailey21/arc-engineer-arm
   - label: Print and fit log
-    detail: Print history, bearing measurements and fit observations
+    detail: Print history and assembly notes for earlier prototypes
     url: https://github.com/RyanHailey21/J65-Graphite/blob/main/Print/STATUS.md
   - label: ARC-07 assembly guide
     guide: true
-    detail: Illustrated v2 guide, parts by step and hardware totals
+    detail: The 41 steps cover the earlier arm with cycloidal drives.
     url: https://github.com/RyanHailey21/J65-Graphite/releases/tag/arc-07-guide-v2
 ---
 
@@ -85,32 +100,54 @@ import InlineModel from '../../components/InlineModel.astro';
 import { home } from '../../lib/profile';
 import { Image } from 'astro:assets';
 import disc from '../../assets/images/projects/j65/disc.png';
-import arm from '../../assets/images/projects/j65/arm.png';
+import arm from '../../assets/images/projects/j65/arc-planetary.png';
 import pins from '../../assets/images/projects/j65/pin-ring.jpg';
-import bearing from '../../assets/images/projects/j65/bearing.jpg';
 import parts from '../../assets/images/projects/j65/printed-parts.jpg';
 import motor from '../../assets/images/projects/j65/drive-motor.jpg';
 
-## From the shoulder to the gripper
+## How the arm moves
 
 <div class="arm-detail">
   <div>
-    <p>I modeled the arm in Fusion around the reach needed for the competition tasks. Both drives sit at the shoulder. One turns the upper arm while the other drives a crank that positions the forearm and gripper.</p>
-    <p>The next challenge was doubling the shoulder reduction from 30:1 to 60:1 while keeping the linkage. I kept the original 17 mm hubs and designed a <strong>17.2 mm hex socket</strong> into each gearbox’s output carrier to fit them.</p>
+    <p>I started with the arm geometry in Fusion. One shoulder drive turns the upper arm. The other moves a crank that positions the forearm. At the wrist, a four-bar linkage keeps the gripper jaws parallel as they close.</p>
+    <p>In the current SolidCraft assembly, each ST3215 servo drives a <strong>3:1 planetary reducer</strong>. The servo turns the center gear. Six smaller gears run around it inside a fixed ring, turning the output disc once for every three turns of the servo shaft.</p>
   </div>
   <figure class="blueprint arm-model">
     <InlineModel model={frontmatter.caseStudy.model} camera={frontmatter.caseStudy.camera} title={frontmatter.caseStudy.modelTitle}>
-      <Image src={arm} widths={[800,1300,1800]} sizes="(max-width: 839px) 155vw, 800px" alt={frontmatter.caseStudy.alt} />
+      <Image src={arm} widths={[540,800,1080]} sizes="(max-width: 839px) 90vw, 500px" alt={frontmatter.caseStudy.alt} />
     </InlineModel>
-    <figcaption class="label">CAD · Rev M</figcaption>
+    <figcaption class="label">ARC-07 Planetary · CAD</figcaption>
   </figure>
 </div>
 
-<PhotoPlaceholder subject="Full printed ARC arm with both shoulder drives installed" />
+<PhotoPlaceholder subject="Assembled ARC-07 arm with the planetary shoulder drives" />
 
-## Prototypes in motion
+## From CAD to the bench
 
-These bench clips show the arm and an open gearbox separately. I still need to check how both revised drives fit on the arm and measure the load it can carry.
+I use Codex and Claude Code to develop the arm in SolidCraft. The assembly uses two instances of the same shoulder drive, so a change to the drive updates both sides. Python scripts rebuild the assembly and replay the same arm positions after each revision.
+
+Along the way, I use quick calculations and finite element analysis (FEA) to check design decisions. The workflow automatically sends parts to the slicers and print jobs to the 3D printers. I then assemble the printed parts by hand to check fit and movement.
+
+<div class="parts-detail">
+  <figure class="bench-photo">
+    <Image src={parts} widths={[480,800,1100,1400]} sizes="(max-width: 839px) 90vw, 620px" alt="White printed discs, housings and links arranged on a workbench" />
+    <figcaption>Printed housings, discs and links from earlier builds.</figcaption>
+  </figure>
+  <figure class="bench-photo">
+    <Image src={motor} widths={[480,800,1050]} sizes="(max-width: 839px) 90vw, 400px" alt="Red motor windings and three wires visible at the rear of the purple and white drive" />
+    <figcaption>Motor windings in an earlier drive prototype.</figcaption>
+  </figure>
+</div>
+
+## What the model tells me
+
+I ran the assembly through **14 arm positions** in SolidCraft to check for interference around the shoulder mounts. I also compared each servo angle with the angle at the output. Both sides followed the expected 3:1 relationship.
+
+The next step is to check clearance through the full motion on the bench and measure how much the arm can lift and hold.
+
+## Earlier prototypes in motion
+
+These clips show the linkage and gripper on the bench, plus a separate cycloidal gearbox. The planetary drives in the model above came later.
 
 <div class="motion">
   {[
@@ -127,15 +164,15 @@ These bench clips show the arm and an open gearbox separately. I still need to c
   ))}
 </div>
 
-## What changed inside the drive
+## The earlier cycloidal drive
 
-A 60-lobe disc runs inside a ring of 61 pins. The motor turns an eccentric that moves the disc around the ring. Each turn moves the disc back by one lobe, giving a 60:1 reduction. Six rollers transfer that slower rotation to the output carrier.
+Before the planetary version, I worked on a cycloidal drive for the shoulder. A 60-lobe disc runs inside a ring of 61 pins. The motor turns an eccentric that moves the disc around the ring. Each turn moves the disc back by one lobe, giving a 60:1 reduction. Six rollers transfer that slower rotation to the output carrier.
 
 In the open CAD view, watch the mark on the blue eccentric. The disc’s center follows it in a 0.6 mm orbit while the rollers turn the other way. The cover and output face are hidden to show the mechanism.
 
 <div class="drive-detail">
   <figure class="blueprint">
-    <InlineModel model="j65/cycle" title="Open cycloidal drive" camera={{ angles: [22, 26] }} animation="drive">
+    <InlineModel model="j65/cycle" title="Earlier cycloidal drive" camera={{ angles: [22, 26] }} animation="drive">
       <Image src={disc} widths={[680,1100,1600]} sizes="(max-width: 839px) 90vw, 500px" alt="Exploded CAD view of the lobed disc and output rollers above the gray pin housing" />
     </InlineModel>
     <figcaption class="label">Rev M · 60:1</figcaption>
@@ -145,54 +182,3 @@ In the open CAD view, watch the mark on the blue eccentric. The disc’s center 
     <figcaption>The open housing shows the ring of pins that the disc rolls against.</figcaption>
   </figure>
 </div>
-
-<div class="revisions">
-  <div><strong>Rev K</strong><h3>Starting point</h3><p>The model used 22 printed pieces and 113 hardware pieces per drive. Its housing and keyed cover carried forward.</p></div>
-  <div><strong>Rev L → M</strong><h3>Arm baseline</h3><p>Removing one part and four screws brought the counts to 21 and 109. Rev M retains the 60:1 drive and adds six loose sleeves per shoulder frame.</p></div>
-  <div><strong>Rev S</strong><h3>Separate prototype</h3><p>The compact 32:1 variant uses direct output pins and three 6805ZZ bearings. Its output mount and firmware scaling differ from the integrated arm.</p></div>
-</div>
-
-## A bearing that didn’t match its label
-
-<div class="bearing-detail">
-  <figure class="bench-photo">
-    <Image src={bearing} widths={[480,800,1050]} sizes="(max-width: 839px) 90vw, 510px" alt="Exposed silver bearing between a black plate and the white drive housing" />
-    <figcaption>The bearing sits below the black plate. The gap at the output face isn’t visible from this angle.</figcaption>
-  </figure>
-  <div>
-    <p>A PLA sleeve seated snugly on the outside of the cover. Once installed, it left a gap at the bearing face and the output sat off-center. The gap was visible, but its size wasn’t measured.</p>
-    <div class="measurements">
-      <div><span>Package dimensions</span><strong>30 × 42 × 7 mm</strong></div>
-      <div><span>Measured, approximate</span><strong>25 × 37.2 × 7 mm</strong></div>
-    </div>
-  </div>
-</div>
-
-The smaller bore and outside diameter pointed to a 6805 bearing. The bare bearing slid onto the output carrier. That observation ruled out the original adapter combination for this bearing and prompted new spacer and sleeve prints. The log confirms the prints started. The replacement fit still needs a check.
-
-<PhotoPlaceholder subject="Bearing, printed sleeve and the gap at the output face" />
-
-## From CAD to the bench
-
-I use Codex and Claude Code to develop the arm in SolidCraft. The assembly uses two instances of the same shoulder drive, so a change to the drive updates both sides. Python scripts rebuild the assembly and replay the same arm positions after each revision.
-
-Along the way, I use quick calculations and finite element analysis (FEA) to check design decisions. The workflow automatically sends parts to the slicers and print jobs to the 3D printers. I then assemble the printed parts by hand to check fit and movement.
-
-<div class="parts-detail">
-  <figure class="bench-photo">
-    <Image src={parts} widths={[480,800,1100,1400]} sizes="(max-width: 839px) 90vw, 620px" alt="White printed discs, housings and links arranged on a workbench" />
-    <figcaption>Printed housings, discs and links laid out before assembly.</figcaption>
-  </figure>
-  <figure class="bench-photo">
-    <Image src={motor} widths={[480,800,1050]} sizes="(max-width: 839px) 90vw, 400px" alt="Red motor windings and three wires visible at the rear of the purple and white drive" />
-    <figcaption>Motor windings visible through the back of the housing.</figcaption>
-  </figure>
-</div>
-
-The published ARC-07 guide breaks assembly into **41 mechanical steps**. Each step identifies the parts to add, how they fit and what to check before continuing. The parts list accounts for both drives, so the builder can work through one shoulder at a time.
-
-## What’s been checked
-
-- **Digital assembly** — The review covers 14 sampled arm poses and 41 actuator positions. Clearance between samples still needs verification.
-- **Physical fit** — The print log records an off-center output and a bare-bearing fit on the carrier. These checks cover individual interfaces.
-- **Open tests** — Chassis clearance, retention, frame stiffness and the updated control scale remain open. The continuous target of 5 N·m at 5 rpm and the separate holding test both need physical verification.

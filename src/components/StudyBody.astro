@@ -20,7 +20,7 @@ const guide = data.evidence?.find((item) => item.guide);
       <span class="label rule">Assembly sequence</span>
       <h2 class="heading">Inside the build guide</h2>
       <p class="copy">
-        Explore selected steps from the illustrated guide. Gold highlights the parts added at each step.
+        {guide?.detail} Gold highlights the parts added at each step.
       </p>
       {guide && (
         <a class="action" href={guide.url}>

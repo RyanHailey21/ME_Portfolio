@@ -6,6 +6,8 @@ const drive = '[data-model="cycle"]';
 
 test('visible models rotate independently until handled', async ({ page }) => {
   await page.goto('./');
+  const visible = page.locator('model-pairs .pair:not([hidden])');
+  await expect(visible.locator('[data-model="arc-reducer"]')).toHaveCount(1);
   await expect(page.locator('model-pairs cad-part[data-ready]')).toHaveCount(2);
   const models = page.locator('model-pairs model-viewer');
   const yaw = (i: number) =>
@@ -18,6 +20,7 @@ test('visible models rotate independently until handled', async ({ page }) => {
   await expect.poll(() => yaw(1)).toBeGreaterThan(other + 0.03);
   expect(await yaw(0)).toBe(stopped);
   await page.getByRole('button', { name: 'Next pair of models' }).click();
+  await expect(visible.locator('[data-model="arc-planetary"]')).toHaveCount(1);
   await expect(page.locator('model-pairs cad-part[data-ready]:visible')).toHaveCount(2);
 });
 
@@ -64,6 +67,7 @@ test('archive topics come from the project records', async ({ page }) => {
 test('CAD has a static image without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto(study);
+  await expect(page.locator('model-pairs [data-model="arc-planetary"] img')).toBeVisible();
   await expect(page.locator(drive + ' img')).toBeVisible();
   await expect(page.locator(drive + ' button:visible')).toHaveCount(0);
   await page.goto('projects/autonomouse-autorotation-drone-3dpac/');
