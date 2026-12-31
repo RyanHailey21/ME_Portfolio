@@ -6,7 +6,7 @@ Run it locally with the latest Node LTS and npm.
     npm ci
     npm run dev
 
-Open the printed URL under `/ME_Portfolio/`. The [J65 case study](./src/content/projects/j65-graphite.mdx)
+Open the printed URL under `/ME_Portfolio/`. The [ARC Robot Arm case study](./src/content/projects/j65-graphite.mdx)
 shows how to connect MDX, project photos, video and assembly models.
 
 ## Verify a change

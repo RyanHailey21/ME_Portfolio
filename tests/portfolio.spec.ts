@@ -58,7 +58,7 @@ test('archive topics come from the project records', async ({ page }) => {
   await page.goto('projects/');
   await page.getByRole('checkbox', { name: 'Robotics', exact: true }).press('Space');
   await expect(page.locator('[data-tags]:visible')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: /J65 Graphite/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /ARC Robot Arm/ })).toBeVisible();
 });
 
 test('CAD has a static image without scripts', async ({ browser, baseURL }) => {

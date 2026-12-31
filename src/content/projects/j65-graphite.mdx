@@ -1,11 +1,11 @@
 ---
-title: J65 Graphite
-description: I designed the ARC arm from scratch. The next challenge was doubling the shoulder reduction without changing the hubs.
+title: ARC Robot Arm
+description: The challenge was to pick up a ring and a pipe with the same gripper. A four-bar linkage keeps the jaws parallel as they close.
 ownership:
-  - Designed the entire ARC Engineer Arm from scratch, including its linkage and four-bar gripper.
+  - Mechanical design of the ARC arm, including the linkage, four-bar gripper and shoulder drives.
 image: '../../assets/images/projects/j65/arm.png'
 tags: ['CAD', 'Hardware', 'Python', 'Robotics']
-technologies: [SolidCraft, Python, Fusion, 3D printing]
+technologies: [SolidCraft, Python, Fusion, Codex, Claude Code, 3D printing]
 sortOrder: -1
 status: In development
 caseStudy:
@@ -14,29 +14,29 @@ caseStudy:
   camera: { wideDistance: 88 }
   pairs:
     - [j65/gripper, j65/disc]
-    - [j65/rollers, j65/cover]
     - [j65/arm, j65/shoulder]
-  subtitle: ARC Engineer Arm
-  caption: The ARC arm and a separate J65 drive prototype.
+    - [j65/rollers, j65/cover]
+  subtitle: Competition robotics
+  caption: The ARC arm and a separate shoulder drive prototype.
   alt: Integrated arm in its stowed position with the gripper above the twin shoulder drives
   photos:
     - image: '../../assets/images/projects/j65/arm-bench.jpg'
       alt: Pink ARC linkage raised above the workbench with a white drive in the foreground
     - image: '../../assets/images/projects/j65/drive-front.jpg'
-      alt: &driveAlt White ribs around the purple center of a handheld J65 prototype
+      alt: &driveAlt White ribs around the purple center of a handheld gearbox prototype
 featured:
   order: 1
   image: '../../assets/images/projects/j65/drive-front.jpg'
   alt: *driveAlt
-  outcome: I designed the ARC arm from scratch. Its J65 shoulder design doubles the reduction from 30:1 to 60:1 without changing the hubs.
+  outcome: I’m refining the arm’s linkage, gripper and shoulder drives in SolidCraft. Printed prototypes let me check how the parts fit and move together.
 figures:
-  - title: J65 shoulder assembly
+  - title: Shoulder assembly
     model: j65/shoulder
     camera: { angles: [72, 70], wideDistance: 92 }
     poster: { width: 136, top: 44 }
     step: 16
     image: '../../assets/images/projects/j65/shoulder.png'
-    alt: Two opposed cylindrical J65 drives, with their gold mounting frames, sleeves and screws separated along the shoulder axis
+    alt: Two opposed cylindrical drives, with their gold mounting frames, sleeves and screws separated along the shoulder axis
     caption: Six sleeves per side locate the frame hardware. The motors face out so the linkage can move between the drives.
   - title: Cycloidal disc
     model: j65/disc
@@ -65,11 +65,11 @@ figures:
     alt: The keyed front cover above the output carrier and pin housing
     caption: The keyed cover aligns the housing before the shoulder frame holds the stack together. A gap here is a reason to recheck the fit.
 evidence:
-  - label: J65 Graphite
+  - label: Arm and gearbox CAD
     detail: Integrated model, drive revisions and verification scripts
     url: https://github.com/RyanHailey21/J65-Graphite
   - label: ARC Engineer Arm
-    detail: My original arm design, task geometry and Fusion variants
+    detail: Task geometry, linkage design and Fusion variants
     url: https://github.com/RyanHailey21/arc-engineer-arm
   - label: Print and fit log
     detail: Print history, bearing measurements and fit observations
@@ -91,12 +91,12 @@ import bearing from '../../assets/images/projects/j65/bearing.jpg';
 import parts from '../../assets/images/projects/j65/printed-parts.jpg';
 import motor from '../../assets/images/projects/j65/drive-motor.jpg';
 
-## Designing the ARC arm
+## From the shoulder to the gripper
 
 <div class="arm-detail">
   <div>
-    <p>I designed the entire ARC Engineer Arm from scratch in Fusion to handle a ring and a pipe in competition. The four-bar gripper keeps the jaws parallel as they close. One base joint turns the upper arm. The other drives the crank that positions the forearm.</p>
-    <p>The J65 design replaces the earlier 30:1 drives with two opposed 60:1 units. A <strong>17.2 mm hex socket</strong> in each output carrier accepts either original 17 mm hub. That connection let the drive internals change while the linkage stayed the same.</p>
+    <p>I modeled the arm in Fusion around the reach needed for the competition tasks. Both drives sit at the shoulder. One turns the upper arm while the other drives a crank that positions the forearm and gripper.</p>
+    <p>The next challenge was doubling the shoulder reduction from 30:1 to 60:1 while keeping the linkage. I kept the original 17 mm hubs and designed a <strong>17.2 mm hex socket</strong> into each gearbox’s output carrier to fit them.</p>
   </div>
   <figure class="blueprint arm-model">
     <InlineModel model={frontmatter.caseStudy.model} camera={frontmatter.caseStudy.camera} title={frontmatter.caseStudy.modelTitle}>
@@ -110,7 +110,7 @@ import motor from '../../assets/images/projects/j65/drive-motor.jpg';
 
 ## Prototypes in motion
 
-These bench clips show the arm and an open gearbox separately. The load capacity and the fit of both J65 drives on the arm still need physical verification.
+These bench clips show the arm and an open gearbox separately. I still need to check how both revised drives fit on the arm and measure the load it can carry.
 
 <div class="motion">
   {[
@@ -135,7 +135,7 @@ In the open CAD view, watch the mark on the blue eccentric. The disc’s center 
 
 <div class="drive-detail">
   <figure class="blueprint">
-    <InlineModel model="j65/cycle" title="J65 open drive" camera={{ angles: [22, 26] }} animation="drive">
+    <InlineModel model="j65/cycle" title="Open cycloidal drive" camera={{ angles: [22, 26] }} animation="drive">
       <Image src={disc} widths={[680,1100,1600]} sizes="(max-width: 839px) 90vw, 500px" alt="Exploded CAD view of the lobed disc and output rollers above the gray pin housing" />
     </InlineModel>
     <figcaption class="label">Rev M · 60:1</figcaption>
@@ -174,7 +174,9 @@ The smaller bore and outside diameter pointed to a 6805 bearing. The bare bearin
 
 ## From CAD to the bench
 
-My original Fusion model defines the arm geometry. In the J65 model, SolidCraft links two instances of the actuator into the arm. The AI-assisted workflow uses Python scripts to rebuild the assembly, replay saved positions and prepare print packages. The scripts make it possible to repeat the same checks after a design change.
+I use Codex and Claude Code to develop the arm in SolidCraft. The assembly uses two instances of the same shoulder drive, so a change to the drive updates both sides. Python scripts rebuild the assembly and replay the same arm positions after each revision.
+
+Along the way, I use quick calculations and finite element analysis (FEA) to check design decisions. The workflow automatically sends parts to the slicers and print jobs to the 3D printers. I then assemble the printed parts by hand to check fit and movement.
 
 <div class="parts-detail">
   <figure class="bench-photo">

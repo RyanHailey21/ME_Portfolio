@@ -39,7 +39,7 @@ if (detail && views.length > 1) views.push(views.shift()!);
           {data.caseStudy?.subtitle} · {data.status}
         </p>
       )}
-      <h1>{detail ? data.title : person.name}</h1>
+      <h1 class:list={{ detail }}>{detail ? data.title : person.name}</h1>
       <p class="intro">
         {detail
           ? data.description
@@ -150,6 +150,10 @@ if (detail && views.length > 1) views.push(views.shift()!);
     line-height: 1.04;
     letter-spacing: -0.02em;
     font-weight: 520;
+  }
+  h1.detail {
+    font-size: min(6.5vw, 102px);
+    text-wrap: balance;
   }
   .intro {
     color: var(--muted);
@@ -264,6 +268,9 @@ if (detail && views.length > 1) views.push(views.shift()!);
     }
     h1 {
       font-size: 13.6vw;
+    }
+    h1.detail {
+      font-size: 11vw;
     }
     .intro {
       max-width: 18em;
