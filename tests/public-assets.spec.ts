@@ -4,7 +4,8 @@ import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const pdf = 'resume/Ryan_Hailey_CV.pdf';
-const approved = 'bf89c7ab6d677e5e5167975b68275c5d0f9448f8d1b158e11aa04786ac4b633c';
+// Owner-approved one-page RenderCV snapshot from 2026-09-18.
+const approved = '38f60530215cc58497ba560b664986ba1cb12b810a42a1f34683b2206c52a7fb';
 
 test('private source files stay outside Git and site output', () => {
   const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0');
