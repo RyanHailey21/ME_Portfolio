@@ -53,6 +53,27 @@ async function checkRoute(page: Page, url: string) {
 }
 
 for (const width of [375, 1360]) {
+  test(`navigation stays reachable and clears anchor targets at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 760 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('projects/j65-graphite/');
+    const nav = page.getByRole('navigation', { name: 'Portfolio' });
+    const home = nav.getByRole('link', { name: /Home/ });
+    await page.getByRole('navigation', { name: 'Design notes' })
+      .getByRole('link', { name: 'Project sources' }).click();
+    await expect(nav).toBeInViewport({ ratio: 1 });
+    await expect(home).toHaveAttribute('href', '/ME_Portfolio/');
+    await home.click();
+    await expect(page).toHaveURL(/\/ME_Portfolio\/$/);
+    await nav.getByRole('link', { name: 'Work' }).click();
+    await expect(page).toHaveURL(/#work$/);
+    const header = await nav.boundingBox();
+    const work = await page.locator('#work').boundingBox();
+    expect(work!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    await home.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test(`published portfolio routes at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await checkRoute(page, './');

@@ -32,9 +32,10 @@
   --gold: #f3b457;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --measure: min(88%, 1360px);
+  --header-height: 72px;
 }
 html {
-  scroll-padding-top: 24px;
+  scroll-padding-top: calc(var(--header-height) + 16px);
 }
 body {
   background: var(--base);
@@ -51,11 +52,11 @@ body {
   outline-offset: 5px;
 }
 .skip {
-  position: absolute;
+  position: fixed;
   top: -80px;
   padding: 12px;
   background: var(--panel);
-  z-index: 2;
+  z-index: 3;
 }
 .skip:focus {
   top: 8px;
@@ -175,22 +176,34 @@ article:hover > .picture:not(.blueprint) img {
   }
 }
 
-.portfolio-header,
-.portfolio-header nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
 .portfolio-header {
-  min-height: 90px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--base);
+  box-shadow: 0 1px var(--line);
+}
+.portfolio-header nav {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.4vw, 64px);
   font-size: 16px;
 }
-.portfolio-header > a {
+.portfolio-header .home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
   font-size: 18px;
   font-weight: 630;
 }
-.portfolio-header nav {
-  gap: clamp(22px, 3.4vw, 64px);
+.portfolio-header .home svg {
+  color: var(--gold);
+}
+.portfolio-header .home-label {
+  position: absolute;
+  clip-path: inset(50%);
 }
 .portfolio-header a {
   padding-block: 12px;
@@ -202,12 +215,10 @@ article:hover > .picture:not(.blueprint) img {
 @media (max-width: 799px) {
   :root {
     --measure: 89%;
+    --header-height: 60px;
   }
-  .portfolio-header {
-    min-height: 72px;
-    font-size: 15px;
-  }
-  .portfolio-header > a {
+  .portfolio-header nav,
+  .portfolio-header .home {
     font-size: 15px;
   }
   .portfolio-header nav {
@@ -215,13 +226,23 @@ article:hover > .picture:not(.blueprint) img {
   }
 }
 @media (max-width: 599px) {
-  .portfolio-header {
-    display: block;
-    padding-top: 20px;
+  :root {
+    --header-height: 54px;
   }
-  .portfolio-header > a {
-    display: block;
-    font-size: 17px;
-    padding: 0;
+  .portfolio-header nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .portfolio-header .home {
+    margin-right: 0;
+  }
+  .portfolio-header .brand,
+  .portfolio-header .home svg {
+    display: none;
+  }
+  .portfolio-header .home-label {
+    position: static;
+    clip-path: none;
+    color: var(--gold);
   }
 }

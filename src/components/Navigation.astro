@@ -1,12 +1,17 @@
 ---
 import { home, person } from '../lib/profile';
+import Icon from './Icon.astro';
+
+const isHome = Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '');
 ---
 
-<header class="wrap portfolio-header">
-  <a href={home}>
-    {Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '') ? person.role : person.name}
-  </a>
-  <nav aria-label="Portfolio">
+<header class="portfolio-header">
+  <nav class="wrap" aria-label="Portfolio">
+    <a class="home" href={isHome ? '#top' : home}>
+      <Icon name="home" />
+      <span class="brand">{isHome ? person.role : person.name}</span>
+      <span class="home-label">Home</span>
+    </a>
     <a href={home + '#work'}>Work</a>
     <a href={home + '#about'}>About</a>
     <a href={person.resume} target="_blank" rel="noopener">
