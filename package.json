@@ -31,7 +31,7 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "@tailwindcss/typography": {
