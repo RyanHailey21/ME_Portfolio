@@ -5,6 +5,7 @@ import { z } from 'astro/zod';
 const modelKey = z.string().regex(/^[\w-]+(?:\/[\w-]+)*$/);
 const camera = z.object({
   angles: z.tuple([z.number(), z.number().min(0).max(180)]).optional(),
+  target: z.tuple([z.number(), z.number(), z.number()]).optional(),
   wideDistance: z.number().positive().optional(),
 });
 

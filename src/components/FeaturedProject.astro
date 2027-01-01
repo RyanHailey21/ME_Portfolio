@@ -65,19 +65,17 @@ const preview = feature.image ?? data.image;
     padding-bottom: 42px;
   }
   .lead {
+    --cover-ratio: 1.45;
     grid-column: 1 / -1;
     grid-template-columns: 1.12fr 1fr;
     align-items: center;
     gap: 7%;
   }
   .picture {
-    aspect-ratio: 1.8;
+    aspect-ratio: var(--cover-ratio, 1.8);
   }
   img {
     object-position: center 65%;
-  }
-  .lead .picture {
-    aspect-ratio: 1.45;
   }
   .portrait {
     object-position: center 31%;

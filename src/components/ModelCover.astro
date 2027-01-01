@@ -16,8 +16,8 @@ const { model, camera, animation } = data.coverModel!;
 <div class="model-cover blueprint">
   <InlineModel model={model} title={data.title} camera={camera} animation={animation}>
     <Image
-      src={data.image}
-      alt={data.imageAlt ?? data.title}
+      src={data.featured?.image ?? data.image}
+      alt={data.featured?.image ? data.featured.alt : data.imageAlt ?? data.title}
       widths={[480, 800, 1050, 1400]}
       sizes="(min-width: 1440px) 680px, (min-width: 800px) 45vw, 90vw"
       loading={eager ? 'eager' : 'lazy'}
@@ -31,7 +31,7 @@ const { model, camera, animation } = data.coverModel!;
   .model-cover {
     overflow: hidden;
     border-radius: var(--radius);
-    aspect-ratio: 1.8;
+    aspect-ratio: var(--cover-ratio, 1.8);
     width: 100%;
   }
   .model-cover img {
@@ -59,7 +59,7 @@ const { model, camera, animation } = data.coverModel!;
   }
   @media (max-width: 599px) {
     .model-cover {
-      aspect-ratio: 1.2;
+      aspect-ratio: var(--cover-ratio, 1.2);
     }
     span {
       font-size: 12px;

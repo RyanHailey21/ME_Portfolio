@@ -24,6 +24,7 @@ if (model && !url) throw Error('Missing 3D asset for ' + title);
   class:list={{ hero }}
   data-model={model?.split('/').at(-1)}
   data-angle={camera?.angles?.map((angle) => angle + 'deg').join(' ')}
+  data-target={camera?.target?.map((position) => position + 'm').join(' ')}
   data-wide-distance={camera?.wideDistance}
   data-src={url}
   data-title={title}
@@ -106,12 +107,14 @@ if (model && !url) throw Error('Missing 3D asset for ' + title);
         const angle = this.dataset.angle ?? '32deg 60deg';
         const distance = wide ? (this.dataset.wideDistance ?? 103) : 103;
         const orbit = angle + ' ' + distance + '%';
+        const target = this.dataset.target ?? 'auto auto auto';
         model.setAttribute('camera-controls', '');
         model.setAttribute('disable-pan', '');
         model.setAttribute('touch-action', 'pan-y');
         model.setAttribute('interaction-prompt', 'none');
         model.setAttribute('environment-image', 'neutral');
         model.setAttribute('camera-orbit', orbit);
+        model.setAttribute('camera-target', target);
         model.setAttribute('exposure', '0.72');
         model.setAttribute('shadow-intensity', '0.4');
         model.setAttribute('rotation-per-second', '4deg');
@@ -193,7 +196,7 @@ if (model && !url) throw Error('Missing 3D asset for ' + title);
               model.resetTurntableRotation();
               model.cameraOrbit = orbit;
               model.fieldOfView = 'auto';
-              model.cameraTarget = 'auto auto auto';
+              model.cameraTarget = target;
               model.jumpCameraToGoal();
               this.removeAttribute('data-moved');
             }

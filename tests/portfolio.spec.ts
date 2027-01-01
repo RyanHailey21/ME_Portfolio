@@ -66,6 +66,9 @@ test('archive topics come from the project records', async ({ page }) => {
 
 test('CAD has a static image without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto('./');
+  await expect(page.locator('.lead .model-cover img')).toBeVisible();
+  await expect(page.locator('.lead .model-cover button:visible')).toHaveCount(0);
   await page.goto(study);
   await expect(page.locator('model-pairs [data-model="arc-planetary"] img')).toBeVisible();
   await expect(page.locator(drive + ' img')).toBeVisible();
@@ -76,12 +79,35 @@ test('CAD has a static image without scripts', async ({ browser, baseURL }) => {
   await page.close();
 });
 
+test('the homepage arm moves independently of the camera', async ({ page }) => {
+  await page.goto('./');
+  const arm = page.locator('.model-cover [data-model="arc-planetary"]');
+  await arm.scrollIntoViewIfNeeded();
+  const model = arm.locator('model-viewer');
+  const time = () => model.evaluate((el: ModelViewerElement) => el.currentTime);
+  await expect(model).toHaveJSProperty('duration', 17);
+  await expect.poll(time).toBeGreaterThan(0);
+  await model.click();
+  await expect(model).toHaveJSProperty('autoRotate', false);
+  await expect(model).toHaveJSProperty('paused', false);
+  await arm.getByRole('button', { name: 'Pause arm' }).click();
+  await expect(model).toHaveJSProperty('paused', true);
+  const paused = await time();
+  await arm.getByRole('button', { name: 'Play arm' }).click();
+  await expect.poll(time).not.toBe(paused);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(model).toHaveJSProperty('paused', true);
+  await page.getByRole('link', { name: 'ARC Robot Arm', exact: true }).click();
+  await expect(page).toHaveURL(/j65-graphite\/$/);
+});
+
 test('the drone loads on scroll and can be inspected on its project page', async ({ page }) => {
   await page.goto('./');
-  const model = page.locator('.model-cover model-viewer');
+  const drone = page.locator('.model-cover [data-model="drone"]');
+  const model = drone.locator('model-viewer');
   const rotors = page.getByRole('button', { name: 'Pause rotors' });
   const time = () => model.evaluate((el: ModelViewerElement) => el.currentTime);
-  await page.locator('.model-cover').scrollIntoViewIfNeeded();
+  await drone.scrollIntoViewIfNeeded();
   await expect(model).toHaveJSProperty('loaded', true);
   await expect(model).toBeInViewport();
   await expect(rotors).toBeVisible();
